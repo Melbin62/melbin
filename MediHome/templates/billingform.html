@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacy Billing System</title>
+    <style>
+        :root {
+            --brand-color: #18082E;
+            --border-color: #e2e8f0;
+            --bg-soft: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #f0f2f5;
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .billing-card {
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        /* Header Section */
+        .brand-header {
+            background: var(--brand-color);
+            color: white;
+            padding: 35px 45px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-header h1 { margin: 0; font-size: 24px; text-transform: uppercase; letter-spacing: 1px; }
+        .brand-header p { margin: 5px 0 0; opacity: 0.8; font-size: 14px; }
+
+        .content { padding: 45px; }
+
+        /* Patient Information Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .info-group { display: flex; flex-direction: column; }
+        .info-group label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--brand-color);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .info-group span { font-size: 15px; font-weight: 600; color: #0f172a; }
+
+        /* Table Styling & Alignment */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+
+        th {
+            text-align: left;
+            background: var(--bg-soft);
+            padding: 12px 15px;
+            font-size: 12px;
+            color: var(--text-muted);
+            border-bottom: 2px solid var(--brand-color);
+            text-transform: uppercase;
+        }
+
+        td { padding: 15px; border-bottom: 1px solid var(--border-color); vertical-align: middle; }
+
+        .text-right { text-align: right; }
+        .text-center { text-align: center; }
+
+        /* Input Controls */
+        select, input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: var(--brand-color);
+            background: #fdfdff;
+            box-shadow: 0 0 0 3px rgba(24, 8, 46, 0.05);
+        }
+
+        /* Summary Area */
+        .footer-flex {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            align-items: flex-end;
+        }
+
+        .summary-box { width: 340px; }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            font-size: 16px;
+        }
+
+        .summary-line.grand-total {
+            border-top: 2px solid var(--brand-color);
+            margin-top: 10px;
+            padding-top: 20px;
+            font-weight: 800;
+            font-size: 22px;
+            color: var(--brand-color);
+        }
+
+        /* Interactive Buttons */
+        .btn-group { display: flex; gap: 12px; margin-top: 20px; }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .btn-add { background: #f1f5f9; color: var(--brand-color); border: 1px dashed var(--brand-color); width: 100%; margin-top: 15px; }
+        .btn-add:hover { background: #e2e8f0; }
+
+        .btn-submit { background: var(--brand-color); color: white; flex: 2; }
+        .btn-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        .btn-back { background: #f8fafc; color: #475569; border: 1px solid #e2e8f0; flex: 1; }
+        .btn-back:hover { background: #f1f5f9; }
+
+        .btn-del { color: #ef4444; background: none; border: none; font-size: 22px; cursor: pointer; padding: 0; }
+        .btn-del:hover { color: #dc2626; }
+
+        @media print {
+            .btn-add, .btn-del, .btn-group { display: none !important; }
+            body { padding: 0; background: white; }
+            .billing-card { box-shadow: none; border: 1px solid #eee; }
+        }
+    </style>
+</head>
+<body>
+
+<form action="/billing/{{ data.id }}" method="POST">
+    {% csrf_token %}
+    <div class="billing-card">
+        <div class="brand-header">
+            <div>
+                <h1>{{ data.pharmacy.name|default:"Pharmacy Billing" }}</h1>
+                <p>Official Invoice & Digital Statement</p>
+            </div>
+            <div class="text-right">
+                <label style="font-size: 12px; display: block; margin-bottom: 5px;">Invoice Date</label>
+                <input type="date" id="invDate" name="date" value="{% now 'Y-m-d' %}" style="background: rgba(255,255,255,0.15); color: white; border: none; text-align: right;">
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="info-grid">
+                <div class="info-group">
+                    <label>Billed To</label>
+                    <span>{{ data.patient.name }}</span>
+                    <input type="hidden" name="bookingid" value="{{ data.id }}">
+                </div>
+                <div class="info-group">
+                    <label>Patient Email / PHONE</label>
+                    <span>{{ data.patient.email }} | {{ data.patient.phno }}</span>
+                </div>
+            </div>
+
+            <table id="billingTable">
+                <thead>
+                    <tr>
+                        <th style="width: 45%;">Medicine Name</th>
+                        <th style="width: 15%;" class="text-center">Qty</th>
+                        <th style="width: 20%;" class="text-right">Unit Price</th>
+                        <th style="width: 15%;" class="text-right">Total</th>
+                        <th style="width: 5%;"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <select name="medname[]" onchange="updateUnitPrice(this)" required>
+                                <option value="" data-price="0">-- Select Medicine --</option>
+                                {% for med in medicines %}
+                                <option value="{{ med.medname }}" data-price="{{ med.price }}">
+                                    {{ med.medname }} ({{ med.dosage }}) - Stock: {{ med.stock }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </td>
+                        <td><input type="number" name="medqty[]" value="1" min="1" oninput="calculateRow(this)" class="text-center"></td>
+                        <td><input type="number" name="medprice[]" step="0.01" class="text-right" oninput="calculateRow(this)"></td>
+                        <td class="row-total text-right" style="font-weight: 700;">0.00</td>
+                        <td class="text-center"><button type="button" class="btn-del" onclick="removeRow(this)">&times;</button></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <button type="button" class="btn btn-add" onclick="addRow()">+ Add Item to Bill</button>
+
+            <div class="footer-flex">
+                <div style="color: var(--text-muted); font-size: 13px; max-width: 45%;">
+                    <strong>Important:</strong> Please verify the dosage and quantity as per the doctor's prescription before finalizing this bill.
+                </div>
+
+                <div class="summary-box">
+                    <div class="summary-line">
+                        <span>Subtotal:</span>
+                        <span id="sub-val">0.00</span>
+                    </div>
+                    <div class="summary-line grand-total">
+                        <span>Total Due:</span>
+                        <span id="total-val">0.00</span>
+                    </div>
+
+                    <div class="btn-group">
+                        <a href="javascript:history.back()" class="btn btn-back">Back</a>
+                        <button type="submit" class="btn btn-submit">Submit</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script>
+    // Pre-fill Price from Medicine Selection
+    function updateUnitPrice(selectElement) {
+        const selectedOption = selectElement.options[selectElement.selectedIndex];
+        const price = selectedOption.getAttribute('data-price');
+        const row = selectElement.closest('tr');
+        const priceInput = row.querySelector('input[name="medprice[]"]');
+
+        priceInput.value = price;
+        calculateRow(priceInput);
+    }
+
+    // Add Dynamic Row
+    function addRow() {
+        const tableBody = document.querySelector('#billingTable tbody');
+        const firstRow = tableBody.rows[0];
+        const newRow = firstRow.cloneNode(true);
+
+        newRow.querySelector('select').selectedIndex = 0;
+        newRow.querySelector('input[name="medqty[]"]').value = 1;
+        newRow.querySelector('input[name="medprice[]"]').value = '';
+        newRow.querySelector('.row-total').innerText = '0.00';
+
+        tableBody.appendChild(newRow);
+    }
+
+    // Remove Row
+    function removeRow(btn) {
+        const rows = document.querySelectorAll('#billingTable tbody tr');
+        if(rows.length > 1) {
+            btn.closest('tr').remove();
+            recalcTotal();
+        }
+    }
+
+    // Calculate Individual Row
+    function calculateRow(input) {
+        const row = input.closest('tr');
+        const qty = parseFloat(row.querySelector('input[name="medqty[]"]').value) || 0;
+        const price = parseFloat(row.querySelector('input[name="medprice[]"]').value) || 0;
+        const total = qty * price;
+
+        row.querySelector('.row-total').innerText = total.toFixed(2);
+        recalcTotal();
+    }
+
+    // Recalculate Grand Total
+    function recalcTotal() {
+        let grandTotal = 0;
+        document.querySelectorAll('.row-total').forEach(el => {
+            grandTotal += parseFloat(el.innerText) || 0;
+        });
+
+        document.getElementById('sub-val').innerText = grandTotal.toFixed(2);
+        document.getElementById('total-val').innerText = grandTotal.toFixed(2);
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send Warning | Clinic Connect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --primary: #3fbbc0;
+            --secondary: #2c4964;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --bg-light: #f8fbff;
+            --text-main: #444;
+            --border-color: #e1e8ef;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            background-image: radial-gradient(#3fbbc015 1px, transparent 1px);
+            background-size: 20px 20px;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .auth-card {
+            max-width: 500px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(44, 73, 100, 0.08);
+            overflow: hidden;
+            border: 1px solid rgba(63, 187, 192, 0.1);
+        }
+
+        .header-section {
+            background: var(--secondary);
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .header-section i {
+            font-size: 2.5rem;
+            color: var(--warning);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .header-section h4 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .form-body {
+            padding: 35px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Button Styling */
+        .btn-send {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-send:hover {
+            background: var(--danger);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+        }
+
+        .footer-link {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .footer-link a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="auth-card">
+    <div class="header-section">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        <h4>Warning Message</h4>
+    </div>
+
+    <div class="form-body">
+        {% if messages %}
+            {% for message in messages %}
+            <div class="alert-success">
+                <i class="bi bi-check-circle-fill"></i> {{ message }}
+            </div>
+            {% endfor %}
+        {% endif %}
+
+        <form id="warningForm" action="warning" method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Recipient Email</label>
+                <div class="input-wrapper">
+                    <i class="bi bi-envelope"></i>
+                    <input class="form-control" type="email" name="email" value="{{r.email}}" readonly>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Message Details</label>
+                <div class="input-wrapper">
+                    <i class="bi bi-chat-dots"></i>
+                    <textarea class="form-control" name="msg" placeholder="Describe the issue..." required></textarea>
+                </div>
+            </div>
+
+            <button type="submit"
+                    onclick="return confirm('Confirm: Are you sure you want to dispatch this alert?')"
+                    class="btn-send">
+                Send Warning Alert <i class="bi bi-send"></i>
+            </button>
+        </form>
+
+        <div class="footer-link">
+            <a href="profi"><i class="bi bi-arrow-left"></i> Return to Profile</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

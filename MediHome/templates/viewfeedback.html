@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Feedback - MediHome</title>
+  {% load static %}
+  <link href="{% static 'Patienthome/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'Patienthome/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'Patienthome/vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'Patienthome/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+  <link href="{% static 'Patienthome/vendor/fontawesome-free/css/all.min.css' %}" rel="stylesheet">
+  <link href="{% static 'Patienthome/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+  <link href="{% static 'Patienthome/css/main.css' %}" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-teal: #3fbbc0;
+      --navy-blue: #2c4964;
+      --bg-soft: #f8fbff;
+    }
+
+    /* Section adjustment for fixed navbar */
+    .feedback-section {
+      padding: 100px 0 60px;
+      background-color: var(--bg-soft);
+      min-height: 100vh;
+    }
+
+    /* Small Card Styling */
+    .feedback-card-small {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      max-width: 500px; /* Reduced width */
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .card-header-small {
+      background: var(--navy-blue);
+      color: white;
+      padding: 15px 20px;
+      text-align: center;
+    }
+
+    .card-body-small {
+      padding: 20px 25px;
+    }
+
+    .form-label-small {
+      font-weight: 600;
+      color: var(--navy-blue);
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .form-control-sm-custom {
+      border-radius: 6px;
+      border: 1px solid #eef2f6;
+      padding: 8px 12px;
+      font-size: 14px;
+      width: 100%;
+    }
+
+    .form-control-sm-custom:focus {
+      border-color: var(--primary-teal);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(63, 187, 192, 0.1);
+    }
+
+    .btn-custom {
+      border-radius: 6px;
+      padding: 8px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn-teal {
+      background: var(--primary-teal);
+      color: white;
+      border: none;
+    }
+
+    .btn-teal:hover { background: #34a8ad; color: white; }
+
+    .btn-back-gray {
+      border: 1px solid #dee2e6;
+      color: #6c757d;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header fixed-top">
+    <div class="branding d-flex align-items-center">
+      <div class="container position-relative d-flex align-items-center justify-content-between">
+        <a href="index.html" class="logo d-flex align-items-center">
+          <h1 class="sitename">MediHome</h1>
+        </a>
+
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="patientdoct">Doctors</a></li>
+            <li><a href="patientbookingstatus">Booking Status</a></li>
+            <li><a href="patientmedicine" >Pharmacy</a></li>
+              <li><a href="medicinestatus">Medicine Status</a></li>
+            <li class="dropdown" ><a href="#">Feedback</a>
+                  <ul>
+    <li><a href="feedback">Send</a></li>
+
+    <li><a href="viewfeedback">View</a></li>
+  </ul>
+
+              </li>
+            <li class="dropdown">
+              <a href="#" style="display:flex; align-items:center; gap:6px;">
+                <img src="{{ r.photo.url }}" style="width:32px; height:32px; border-radius:50%; object-fit:cover;">
+              </a>
+              <ul>
+                <li><a href="patientprofile">View Profile</a></li>
+                <li><a href="logout">Logout</a></li>
+              </ul>
+            </li>
+          </ul>
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main mt-5">
+  <section class="view-complaint-section mt-5">
+    <div class="container mt-5" data-aos="fade-up">
+
+      <div class="complaint-registry-card shadow-sm">
+        <div class="card-header-small">
+          <h5 class="mb-0 fw-bold text-white">My Feedbacks</h5>
+          <p class="small mb-0 text-white-50">Track your submitted feedback entries</p>
+        </div>
+
+        <div class="card-body-small p-0">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead>
+                <tr>
+                  <th class="ps-4">Name</th>
+                  <th>Email</th>
+                  <th>Phone No</th>
+                  <th class="pe-4">Feedback</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for i in data %}
+                <tr>
+                  <td class="ps-4 fw-medium text-navy">{{ i.name }}</td>
+                  <td class="text-muted">{{ i.email }}</td>
+                  <td class="text-nowrap">{{ i.phone }}</td>
+                  <td class="pe-4">
+                    <div class="feedback-content">{{ i.message }}</div>
+                  </td>
+                </tr>
+                {% empty %}
+                <tr>
+                  <td colspan="4" class="text-center py-5 text-muted">
+                    <i class="bi bi-inbox fs-2 d-block opacity-25"></i>
+                    No feedback found.
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+  <a href="#!" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <div id="preloader"></div>
+
+  <script src="{% static 'Patienthome/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'Patienthome/vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'Patienthome/js/main.js' %}"></script>
+  <script>AOS.init();</script>
+
+</body>
+</html>

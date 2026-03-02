@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>District Management - MediHome</title>
+    <meta content="width=device-width, initial-scale=1.0, shrink-to-fit=no" name="viewport" />
+     {% load static %}
+    <link rel="icon" href="{% static 'Admhome/img/kaiadmin/favicon.ico' %}" type="image/x-icon" />
+
+    <script src="{% static 'Admhome/js/plugin/webfont/webfont.min.js' %}"></script>
+    <script>
+      WebFont.load({
+        google: { families: ["Public Sans:300,400,500,600,700"] },
+        custom: {
+          families: ["Font Awesome 5 Solid", "Font Awesome 5 Regular", "Font Awesome 5 Brands", "simple-line-icons"],
+          urls: ["{% static 'Admhome/css/fonts.min.css' %}"],
+        },
+        active: function () { sessionStorage.fonts = true; },
+      });
+    </script>
+
+    <link rel="stylesheet" href="{% static 'Admhome/css/bootstrap.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'Admhome/css/plugins.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'Admhome/css/kaiadmin.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'Admhome/css/demo.css' %}" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="sidebar" data-background-color="dark">
+        <div class="sidebar-logo">
+          <div class="logo-header" data-background-color="dark">
+             <span class="navbar-brand" style="font-weight: bold; font-size: 24px; background: linear-gradient(90deg, #48abf7, #00e5ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block;">
+              MediHome
+            </span>
+
+            <button class="topbar-toggler more"><i class="gg-more-vertical-alt"></i></button>
+          </div>
+        </div>
+        <div class="sidebar-wrapper scrollbar scrollbar-inner">
+          <div class="sidebar-content">
+            <ul class="nav nav-secondary">
+              <li class="nav-item">
+                <a href="/"><i class="fas fa-chart-line"></i><p>Dashboard</p></a>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#doct"><i class="fas fa-user-md"></i><p>Doctor</p><span class="caret"></span></a>
+                <div class="collapse" id="doct">
+                  <ul class="nav nav-collapse">
+                    <li><a href="doctreq"><span class="sub-item">Request</span></a></li>
+                    <li><a href="viewdoctor"><span class="sub-item">View Doctor</span></a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#pharm"><i class="fas fa-pills"></i><p>Pharmacy</p><span class="caret"></span></a>
+                <div class="collapse" id="pharm">
+                  <ul class="nav nav-collapse">
+                    <li><a href="pharmreq"><span class="sub-item">Request</span></a></li>
+                    <li><a href="viewpharmacy"><span class="sub-item">View Pharmacy</span></a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#delivery"><i class="fas fa-shipping-fast"></i><p>Delivery Boy</p><span class="caret"></span></a>
+                <div class="collapse" id="delivery">
+                  <ul class="nav nav-collapse">
+                    <li><a href="deliveryreq"><span class="sub-item">Request</span></a></li>
+                    <li><a href="viewdeliveryboy"><span class="sub-item">View DeliveryBoy</span></a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item active submenu">
+                <a data-bs-toggle="collapse" href="#dist_dept" aria-expanded="true"><i class="fas fa-map-marked-alt"></i><p>Location & Dept</p><span class="caret"></span></a>
+                <div class="collapse show" id="dist_dept">
+                  <ul class="nav nav-collapse">
+                    <li class="active"><a href="viewdistrict"><span class="sub-item">District</span></a></li>
+                    <li><a href="viewdepartment"><span class="sub-item">Department</span></a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#report"><i class="fas fa-file-medical-alt"></i><p>Reports</p><span class="caret"></span></a>
+                <div class="collapse" id="report">
+                  <ul class="nav nav-collapse">
+                    <li><a href="reportdoctor"><span class="sub-item">Doctor Report</span></a></li>
+                    <li><a href="reportpharm"><span class="sub-item">Pharmacy Report</span></a></li>
+                  </ul>
+                </div>
+              </li>
+                <li class="nav-item ">
+                <a href="adminviewfeedback">
+                  <i class="fas fa-comments"></i>
+                  <p>View Feedback</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="logout">
+                  <i class="fas fa-sign-out-alt"></i>
+                  <p>Logout</p>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="main-panel">
+        <style>
+          .main-panel .page-inner { padding-top: 45px !important; }
+          .mgmt-header { background: linear-gradient(135deg, #1d2b3a 0%, #2c3e50 100%); padding: 20px; border-radius: 12px 12px 0 0; color: white; }
+          .card { border-radius: 12px; border: none; }
+
+          /* Updated Modern Buttons */
+          .btn-modern-submit {
+            background: linear-gradient(90deg, #3fbbc0, #2a9d8f);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 8px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(63, 187, 192, 0.3);
+          }
+          .btn-modern-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(63, 187, 192, 0.4);
+            color: white;
+          }
+
+          .btn-modern-delete {
+            background-color: #fff;
+            color: #e74c3c;
+            border: 1px solid #e74c3c;
+            border-radius: 20px;
+            padding: 5px 15px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+          }
+          .btn-modern-delete:hover {
+            background-color: #e74c3c;
+            color: #fff;
+            transform: scale(1.05);
+          }
+
+          .form-control:focus { border-color: #3fbbc0; box-shadow: 0 0 0 0.2rem rgba(63, 187, 192, 0.25); }
+        </style>
+
+        <div class="container-fluid">
+          <div class="page-inner">
+            {% if error %}<script>alert("{{ error }}");</script>{% endif %}
+
+            <div class="page-header d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <h3 class="fw-bold mb-1">District Configuration</h3>
+                <ul class="breadcrumbs p-0 m-0 d-flex list-unstyled small text-muted">
+                  <li>Global Settings</li>
+                  <li class="mx-2"><i class="fas fa-chevron-right"></i></li>
+                  <li class="text-primary fw-bold">District Registry</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-4">
+                <div class="card shadow-sm border-0">
+                  <div class="mgmt-header">
+                    <h5 class="mb-0 fw-bold"><i class="fas fa-plus-circle me-2"></i> Add New</h5>
+                  </div>
+                  <form method="post" action="district">
+                    {% csrf_token %}
+                    <div class="card-body">
+                      <div class="form-group px-0">
+                        <label class="fw-bold mb-2">District Name</label>
+                        <input type="text" class="form-control" name="district" placeholder="e.g. Ernakulam" required>
+                      </div>
+                    </div>
+                    <div class="card-action bg-light rounded-bottom d-flex align-items-center justify-content-between px-3 py-3">
+                      <button type="reset" class="btn btn-link text-muted btn-sm text-decoration-none fw-bold">Reset</button>
+                      <button type="submit" class="btn btn-modern-submit">Save District</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <div class="col-md-8">
+                <div class="card shadow-sm border-0">
+                  <div class="mgmt-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 fw-bold"><i class="fas fa-map-marker-alt me-2"></i> Registered Districts</h5>
+                    <div class="input-group input-group-sm" style="width: 200px;">
+                      <span class="input-group-text bg-white border-0" style="border-radius: 20px 0 0 20px;"><i class="fa fa-search text-muted"></i></span>
+                      <input type="text" id="distSearch" class="form-control border-0 ps-0" style="border-radius: 0 20px 20px 0;" placeholder="Filter districts..." onkeyup="filterDistricts()">
+                    </div>
+                  </div>
+                  <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0" id="distTable">
+                      <thead class="bg-light text-uppercase" style="font-size: 0.7rem; letter-spacing: 1px;">
+                        <tr>
+                          <th class="ps-4" style="width: 80px;">#ID</th>
+                          <th>District Name</th>
+                          <th class="text-end pe-4">Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {% for i in r %}
+                        <tr>
+                          <td class="ps-4 text-muted fw-bold">#{{ i.id }}</td>
+                          <td class="fw-bold text-dark">{{ i.district }}</td>
+                          <td class="text-end pe-4">
+                            <form method="POST" action="districtdelete">
+                              {% csrf_token %}
+                              <input type="hidden" name="district" value="{{ i.district }}">
+                              <button type="submit" class="btn-modern-delete" onclick="return confirm('Delete this district?')">
+                                <i class="fas fa-trash-alt me-1"></i> Delete
+                              </button>
+                            </form>
+                          </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                          <td colspan="3" class="text-center py-4 text-muted">No districts found.</td>
+                        </tr>
+                        {% endfor %}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="{% static 'Admhome/js/core/jquery-3.7.1.min.js' %}"></script>
+    <script src="{% static 'Admhome/js/core/popper.min.js' %}"></script>
+    <script src="{% static 'Admhome/js/core/bootstrap.min.js' %}"></script>
+    <script src="{% static 'Admhome/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js' %}"></script>
+    <script src="{% static 'Admhome/js/kaiadmin.min.js' %}"></script>
+
+    <script>
+      function filterDistricts() {
+        let input = document.getElementById("distSearch");
+        let filter = input.value.toLowerCase();
+        let rows = document.querySelectorAll("#distTable tbody tr");
+        rows.forEach(row => {
+          let text = row.cells[1].innerText.toLowerCase();
+          row.style.display = text.includes(filter) ? "" : "none";
+        });
+      }
+    </script>
+  </body>
+</html>

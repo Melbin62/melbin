@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Registration </title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --primary-blue: #007bff;
+            --clinic-teal: #3fbbc0;
+            --dark-navy: #2c4964;
+            --bg-gray: #f4f7f6;
+            --border-soft: #e0e6ed;
+        }
+
+        body {
+            background-color: var(--bg-gray);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .main-container {
+            display: flex;
+            max-width: 1000px;
+            width: 100%;
+            background: #fff;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        /* Sidebar info */
+        .info-sidebar {
+            flex: 0.4;
+            background: linear-gradient(135deg, var(--dark-navy) 0%, #1a2e40 100%);
+            padding: 40px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info-sidebar h1 { font-weight: 700; margin-bottom: 20px; color: var(--clinic-teal); }
+        .info-sidebar p { opacity: 0.8; line-height: 1.6; }
+        .feature-list { list-style: none; padding: 0; margin-top: 30px; }
+        .feature-list li { margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .feature-list i { color: var(--clinic-teal); }
+
+        /* Form Area */
+        .form-area {
+            flex: 0.6;
+            padding: 50px;
+        }
+
+        .form-area h2 {
+            color: var(--dark-navy);
+            font-weight: 700;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-header {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--clinic-teal);
+            font-weight: 700;
+            margin: 25px 0 15px;
+            border-bottom: 1px solid var(--border-soft);
+            padding-bottom: 5px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-group { display: flex; flex-direction: column; }
+        .full-width { grid-column: span 2; }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 6px;
+        }
+
+        input, select, textarea {
+            padding: 12px;
+            border: 2px solid var(--border-soft);
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--clinic-teal);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(63, 187, 192, 0.1);
+        }
+
+        /* Custom Gender Style */
+        .gender-options {
+            display: flex;
+            gap: 10px;
+        }
+
+        .gender-box {
+            flex: 1;
+            position: relative;
+        }
+
+        .gender-box input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .gender-label {
+            display: block;
+            text-align: center;
+            padding: 10px;
+            border: 2px solid var(--border-soft);
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .gender-box input:checked + .gender-label {
+            border-color: var(--clinic-teal);
+            background: var(--clinic-teal);
+            color: white;
+        }
+
+        /* Action Buttons Container */
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .submit-btn {
+            flex: 2;
+            padding: 15px;
+            background: var(--clinic-teal);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .back-btn {
+            flex: 1;
+            padding: 15px;
+            background: var(--border-soft);
+            color: var(--dark-navy);
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .submit-btn:hover {
+            background: var(--dark-navy);
+            transform: translateY(-2px);
+        }
+
+        .back-btn:hover {
+            background: #d1d9e0;
+        }
+
+        @media (max-width: 850px) {
+            .main-container { flex-direction: column; }
+            .info-sidebar { display: none; }
+            .form-row { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+            .form-actions { flex-direction: column-reverse; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="info-sidebar">
+        <h1>MediHome</h1>
+        <p>Your health journey starts here. Join our community to manage appointments, track medical history, and connect with top doctors.</p>
+
+        <ul class="feature-list">
+            <li><i class="bi bi-check-circle-fill"></i> Secure Medical Records</li>
+            <li><i class="bi bi-check-circle-fill"></i> Easy Appointment Booking</li>
+            <li><i class="bi bi-check-circle-fill"></i> 24/7 Support Access</li>
+        </ul>
+    </div>
+
+    <div class="form-area">
+        <h2><i class="bi bi-person-plus"></i> Patient Registration</h2>
+
+        <form method="post" action="patientreg" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="section-header">Basic Information</div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="john@example.com" pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Mobile Number</label>
+                    <input type="tel" name="phno" placeholder="Enter phone number" pattern="[0-9]{10}" title="Please enter a 10-digit number" required>
+                </div>
+                <div class="form-group">
+                    <label>Gender</label>
+                    <div class="gender-options">
+                        <div class="gender-box">
+                            <input type="radio" name="gender" id="m" value="Male" required>
+                            <label for="m" class="gender-label">Male</label>
+                        </div>
+                        <div class="gender-box">
+                            <input type="radio" name="gender" id="f" value="Female">
+                            <label for="f" class="gender-label">Female</label>
+                        </div>
+                        <div class="gender-box">
+                            <input type="radio" name="gender" id="o" value="Other">
+                            <label for="o" class="gender-label">Other</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header">Medical & Location</div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Date of Birth</label>
+                    <input type="date" name="dob" required>
+                </div>
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" name="age" placeholder="Age" required>
+                </div>
+                <div class="form-group">
+                    <label>Blood Group</label>
+                    <select name="bloodgroup" required>
+                        <option value="">Select</option>
+                        <option>A+</option><option>A-</option>
+                        <option>B+</option><option>B-</option>
+                        <option>O+</option><option>O-</option>
+                        <option>AB+</option><option>AB-</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>District</label>
+                    <select name="district" required>
+                        <option value="">Select District</option>
+                        {% for i in dist %}
+                        <option value="{{ i.district }}">{{ i.district }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group full-width" style="margin-bottom: 15px;">
+                <label>Address</label>
+                <textarea name="address" rows="2" placeholder="Full residential address" required></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Map Location (URL)</label>
+                    <input
+                        type="url"
+                        name="location"
+                        placeholder="https://goo.gl/maps/..."
+                        pattern="https?://(www\.)?(google\.com/maps|maps\.app\.goo\.gl|maps\.google\.com)/.*"
+                        title="Please enter a valid Google Maps URL"
+                        required>
+                </div>
+                <div class="form-group">
+                    <label>Profile Photo</label>
+                    <input type="file" name="photo" required>
+                </div>
+            </div>
+
+            <div class="section-header">Security</div>
+            <div class="form-group full-width">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Min. 8 characters (1 Upper, 1 Lower, 1 Number)" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" required>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" onclick="history.back()" class="back-btn">
+                    <i class="bi bi-arrow-left"></i> Back
+                </button>
+                <button type="submit" class="submit-btn">
+                    Create Account <i class="bi bi-arrow-right"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Delivery Dashboard - MediHome</title>
+    {% load static %}
+    <meta content="width=device-width, initial-scale=1.0, shrink-to-fit=no" name="viewport" />
+    <link rel="icon" href="{% static 'Admhome/img/kaiadmin/favicon.ico' %}" type="image/x-icon" />
+
+    <script src="{% static 'Admhome/js/plugin/webfont/webfont.min.js' %}"></script>
+    <script>
+      WebFont.load({
+        google: { families: ["Public Sans:300,400,500,600,700"] },
+        custom: {
+          families: ["Font Awesome 5 Solid", "Font Awesome 5 Regular", "Font Awesome 5 Brands", "simple-line-icons"],
+          urls: ["{% static 'Admhome/css/fonts.min.css' %}"],
+        },
+        active: function () { sessionStorage.fonts = true; },
+      });
+    </script>
+
+    <link rel="stylesheet" href="{% static 'Admhome/css/bootstrap.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'Admhome/css/plugins.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'Admhome/css/kaiadmin.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'Admhome/css/demo.css' %}" />
+
+    <style>
+      /* Integrated Modern Design Styles from Admin */
+      .main-panel .page-inner { padding-top: 45px !important; }
+      .card-stats.card-round { border-radius: 15px !important; border: none; box-shadow: 0 5px 20px rgba(0,0,0,0.05); transition: 0.3s ease; }
+      .card-stats.card-round:hover { transform: translateY(-7px); box-shadow: 0 12px 25px rgba(0,0,0,0.1); }
+      .icon-big-logistics { width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 14px; font-size: 26px; color: white; }
+
+      /* Brand Color Gradients */
+      .bg-med-navy { background: linear-gradient(135deg, #1a2035 0%, #2c3e50 100%); }
+      .bg-med-teal { background: linear-gradient(135deg, #3fbbc0 0%, #2a9d8f 100%); }
+      .bg-med-amber { background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%); }
+
+      .dashboard-pill { background: rgba(63, 187, 192, 0.12); color: #1a3044; padding: 4px 12px; border-radius: 50px; font-size: 11px; font-weight: 700; display: inline-block; margin-top: 5px; }
+
+      .navbar-brand-custom { font-weight: bold; font-size: 24px; background: linear-gradient(90deg, #48abf7, #00e5ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="sidebar" data-background-color="dark">
+        <div class="sidebar-logo">
+          <div class="logo-header" data-background-color="dark">
+            <span class="navbar-brand-custom">MediHome</span>
+
+          </div>
+        </div>
+        <div class="sidebar-wrapper scrollbar scrollbar-inner">
+          <div class="sidebar-content">
+            <ul class="nav nav-secondary">
+              <li class="nav-item active">
+                <a href="/"><i class="fas fa-chart-line"></i><p>Dashboard</p></a>
+              </li>
+                <li class="nav-item ">
+                <a href="deliveryorders"><i class="fas fa-shipping-fast"></i><p>Orders</p></a>
+              </li>
+
+              <li class="nav-item">
+                <a href="deliveryboyprofile"><i class="fas fa-user-circle"></i><p>Profile</p></a>
+              </li>
+              <li class="nav-item">
+                <a href="logout"><i class="fas fa-sign-out-alt"></i><p>Logout</p></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="main-panel">
+        <div class="container-fluid">
+          <div class="page-inner">
+            <div class="d-flex align-items-left align-items-md-center flex-column flex-md-row pb-4">
+              <div>
+                <h3 class="fw-bold mb-1">Welcome back, {{r.name}}!</h3>
+                <h6 class="op-7 mb-0">Delivery Operations & Logistics Control</h6>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-stats card-round">
+                  <div class="card-body py-4">
+                    <div class="row align-items-center">
+                      <div class="col-icon ms-3">
+                        <div class="icon-big-logistics bg-med-navy shadow">
+                          <i class="fas fa-box"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3">
+                        <div class="numbers">
+                          <p class="card-category text-uppercase fw-bold mb-0" style="font-size: 11px; color: #8d9498;">New Orders</p>
+                          <h4 class="card-title fw-bold mb-1">{{data}}</h4>
+                          <span class="dashboard-pill"><i class="fas fa-clock me-1"></i> Pending</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-6 col-md-4">
+                <div class="card card-stats card-round">
+                  <div class="card-body py-4">
+                    <div class="row align-items-center">
+                      <div class="col-icon ms-3">
+                        <div class="icon-big-logistics bg-med-teal shadow">
+                          <i class="fas fa-check-double"></i>
+                        </div>
+                      </div>
+                      <div class="col col-stats ms-3">
+                        <div class="numbers">
+                          <p class="card-category text-uppercase fw-bold mb-0" style="font-size: 11px; color: #8d9498;">Completed</p>
+                          <h4 class="card-title fw-bold mb-1">{{completed}}</h4>
+                          <span class="dashboard-pill"><i class="fas fa-history me-1"></i> Lifetime</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+
+            </div> </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="{% static 'Admhome/js/core/jquery-3.7.1.min.js' %}"></script>
+    <script src="{% static 'Admhome/js/core/popper.min.js' %}"></script>
+    <script src="{% static 'Admhome/js/core/bootstrap.min.js' %}"></script>
+    <script src="{% static 'Admhome/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js' %}"></script>
+    <script src="{% static 'Admhome/js/kaiadmin.min.js' %}"></script>
+  </body>
+</html>

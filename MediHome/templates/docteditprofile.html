@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Doctor Profile | Clinic Connect</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root { --primary: #3fbbc0; --secondary: #2c4964; --bg-light: #f8fbff; --border-color: #e1e8ef; }
+        body { background-color: var(--bg-light); font-family: 'Inter', sans-serif; padding: 20px; }
+
+        .edit-card { max-width: 850px; margin: auto; background: #fff; border-radius: 12px; box-shadow: 0 5px 25px rgba(0,0,0,0.05); overflow: hidden; }
+        .header-section { background: var(--secondary); padding: 15px; text-align: center; color: white; }
+        .form-body { padding: 25px 35px; }
+
+        .image-upload-wrapper { position: relative; width: 90px; margin: 0 auto 20px; }
+        .profile-preview { width: 90px; height: 90px; border-radius: 50%; border: 3px solid var(--primary); object-fit: cover; }
+        .file-overlay { position: absolute; bottom: 0; right: 0; background: var(--primary); width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; border: 2px solid white; cursor: pointer; font-size: 12px; }
+
+        .section-title { font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; margin: 15px 0 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 3px; }
+        label { font-size: 12px; font-weight: 600; color: var(--secondary); margin-bottom: 3px; }
+
+        .form-control, .form-select, .input-group-text { padding: 7px 12px; font-size: 13px; border-radius: 8px !important; }
+        .row.g-2 > div { margin-bottom: 5px; }
+
+        .action-group { display: flex; gap: 10px; margin-top: 25px; justify-content: flex-end; }
+        .btn-update, .btn-cancel { padding: 10px 25px; border-radius: 8px; font-weight: 600; font-size: 14px; text-decoration: none; border: none; transition: 0.2s; }
+        .btn-cancel { background: #eee; color: #666; }
+        .btn-update { background: var(--primary); color: white; }
+        .btn-update:hover { background: #35a4a9; transform: translateY(-1px); }
+    </style>
+</head>
+<body>
+
+<div class="edit-card">
+    <div class="header-section">
+        <h5 class="m-0"><i class="bi bi-person-gear"></i> Edit Profile</h5>
+    </div>
+
+    <div class="form-body">
+        {% for i in r %}
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="image-upload-wrapper">
+                <img src="{{i.photo.url}}" class="profile-preview" id="preview">
+                <label for="file-input" class="file-overlay"><i class="bi bi-camera-fill"></i></label>
+                <input id="file-input" type="file" name="photo" style="display: none;" onchange="previewImage(event)">
+            </div>
+
+            <div class="section-title">Personal Details</div>
+            <div class="row g-2">
+                <div class="col-md-4">
+                    <label>Full Name</label>
+                    <input type="text" name="name" class="form-control" value="{{i.name}}" required>
+                </div>
+                <div class="col-md-4">
+                    <label>Email (Static)</label>
+                    <input type="email" name="email" class="form-control bg-light" value="{{i.email}}" readonly>
+                </div>
+                <div class="col-md-4">
+                    <label>Mobile</label>
+                    <input type="tel" name="phno" class="form-control" value="{{i.phno}}" required>
+                </div>
+                <div class="col-md-4">
+                    <label>Gender</label>
+                    <select name="gender" class="form-select" required>
+                        <option value="Male" {% if i.gender == "Male" %}selected{% endif %}>Male</option>
+                        <option value="Female" {% if i.gender == "Female" %}selected{% endif %}>Female</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label>Date of Birth</label>
+                    <input type="date" name="dob" class="form-control" value="{{ i.dob|date:'Y-m-d' }}" required>
+                </div>
+            </div>
+
+            <div class="section-title">Professional Info</div>
+            <div class="row g-2">
+                <div class="col-md-4">
+                    <label>Reg Number</label>
+                    <input type="text" name="medregno" class="form-control" value="{{i.medregno}}" required>
+                </div>
+                <div class="col-md-4">
+                    <label>Department</label>
+                    <input type="text" name="department" class="form-control" value="{{i.department}}" required>
+                </div>
+                <div class="col-md-2">
+                    <label>Experience</label>
+                    <input type="number" name="experience" class="form-control" value="{{i.experience}}" placeholder="Yrs" required>
+                </div>
+                <div class="col-md-2">
+                    <label>Fee ($)</label>
+                    <input type="number" name="consultfee" class="form-control" value="{{i.consultfee}}" required>
+                </div>
+                <div class="col-md-4">
+                    <label>District</label>
+                    <select name="district" class="form-select" required>
+                        {% for d in district %}
+                            <option value="{{ d.district }}" {% if d.district == i.district %}selected{% endif %}>{{ d.district }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-8">
+                    <label>Address</label>
+                    <input type="text" name="address" class="form-control" value="{{i.address}}" required>
+                </div>
+            </div>
+
+            <div class="section-title">Documents</div>
+            <div class="row g-2">
+                <div class="col-md-12">
+                    <label>Update License</label>
+                    <div class="d-flex align-items-center gap-3">
+                        <input type="file" name="licensephoto" class="form-control form-control-sm" style="flex: 1;">
+                        <small class="text-muted text-nowrap">File: {{ i.licensephoto.name|truncatechars:15 }}</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-group">
+                <a href="doctprofile" class="btn-cancel">Cancel</a>
+                <button type="submit" class="btn-update">Save Changes</button>
+            </div>
+        </form>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+    function previewImage(event) {
+        var reader = new FileReader();
+        reader.onload = function(){ document.getElementById('preview').src = reader.result; }
+        reader.readAsDataURL(event.target.files[0]);
+    }
+</script>
+</body>
+</html>

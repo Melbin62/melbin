@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Feedback Registry - MediHome</title>
+    <meta content="width=device-width, initial-scale=1.0, shrink-to-fit=no" name="viewport" />
+    {% load static %}
+    <link rel="icon" href="{% static 'Admhome/img/kaiadmin/favicon.ico' %}" type="image/x-icon" />
+
+    <script src="{% static 'Admhome/js/plugin/webfont/webfont.min.js' %}"></script>
+    <script>
+      WebFont.load({
+        google: { families: ["Public Sans:300,400,500,600,700"] },
+        custom: {
+          families: ["Font Awesome 5 Solid", "Font Awesome 5 Regular", "Font Awesome 5 Brands", "simple-line-icons"],
+          urls: ["{% static 'Admhome/css/fonts.min.css' %}"],
+        },
+        active: function () { sessionStorage.fonts = true; },
+      });
+    </script>
+
+    <link rel="stylesheet" href="{% static 'Admhome/css/bootstrap.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'Admhome/css/plugins.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'Admhome/css/kaiadmin.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'Admhome/css/demo.css' %}" />
+
+    <style>
+      .main-panel .page-inner { padding-top: 45px !important; }
+      .mgmt-header { background: linear-gradient(135deg, #1d2b3a 0%, #2c3e50 100%); padding: 20px; border-radius: 12px 12px 0 0; color: white; }
+      .card { border-radius: 12px; border: none; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+
+      .dept-badge {
+        background-color: rgba(63, 187, 192, 0.1);
+        color: #1d2b3a;
+        font-weight: 600;
+        border-radius: 6px;
+        padding: 4px 10px;
+        border: 1px solid rgba(63, 187, 192, 0.3);
+        font-size: 13px;
+      }
+
+      .msg-content {
+        color: #575962;
+        line-height: 1.5;
+        font-size: 14px;
+      }
+
+      .text-navy { color: #2c3e50; }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+      <div class="sidebar" data-background-color="dark">
+        <div class="sidebar-logo">
+          <div class="logo-header" data-background-color="dark">
+             <span class="navbar-brand" style="font-weight: bold; font-size: 24px; background: linear-gradient(90deg, #48abf7, #00e5ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block;">
+              MediHome
+            </span>
+            <button class="topbar-toggler more"><i class="gg-more-vertical-alt"></i></button>
+          </div>
+        </div>
+
+        <div class="sidebar-wrapper scrollbar scrollbar-inner">
+          <div class="sidebar-content">
+            <ul class="nav nav-secondary">
+              <li class="nav-item">
+                <a href="/"><i class="fas fa-chart-line"></i><p>Dashboard</p></a>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#doct"><i class="fas fa-user-md"></i><p>Doctor</p><span class="caret"></span></a>
+                <div class="collapse" id="doct">
+                  <ul class="nav nav-collapse">
+                    <li><a href="doctreq"><span class="sub-item">Request</span></a></li>
+                    <li><a href="viewdoctor"><span class="sub-item">View Doctor</span></a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#pharm"><i class="fas fa-pills"></i><p>Pharmacy</p><span class="caret"></span></a>
+                <div class="collapse" id="pharm">
+                  <ul class="nav nav-collapse">
+                    <li><a href="pharmreq"><span class="sub-item">Request</span></a></li>
+                    <li><a href="viewpharmacy"><span class="sub-item">View Pharmacy</span></a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#delivery"><i class="fas fa-shipping-fast"></i><p>Delivery Boy</p><span class="caret"></span></a>
+                <div class="collapse" id="delivery">
+                  <ul class="nav nav-collapse">
+                    <li><a href="deliveryreq"><span class="sub-item">Request</span></a></li>
+                    <li><a href="viewdeliveryboy"><span class="sub-item">View DeliveryBoy</span></a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#dist_dept"><i class="fas fa-map-marked-alt"></i><p>Location & Dept</p><span class="caret"></span></a>
+                <div class="collapse" id="dist_dept">
+                  <ul class="nav nav-collapse">
+                    <li><a href="viewdistrict"><span class="sub-item">District</span></a></li>
+                    <li><a href="viewdepartment"><span class="sub-item">Department</span></a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#report"><i class="fas fa-file-medical-alt"></i><p>Reports</p><span class="caret"></span></a>
+                <div class="collapse" id="report">
+                  <ul class="nav nav-collapse">
+                    <li><a href="reportdoctor"><span class="sub-item">Doctor Report</span></a></li>
+                    <li><a href="reportpharm"><span class="sub-item">Pharmacy Report</span></a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item active">
+                <a href="viewfeedback">
+                  <i class="fas fa-comments"></i>
+                  <p>View Feedback</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="logout">
+                  <i class="fas fa-sign-out-alt"></i>
+                  <p>Logout</p>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="main-panel">
+        <div class="container-fluid">
+          <div class="page-inner">
+
+            <div class="page-header d-flex justify-content-between align-items-center mb-4">
+              <div>
+                <h3 class="fw-bold mb-1">Patient Feedback</h3>
+                <ul class="breadcrumbs p-0 m-0 d-flex list-unstyled small text-muted">
+                  <li>Registry</li>
+                  <li class="mx-2"><i class="fas fa-chevron-right"></i></li>
+                  <li class="text-primary fw-bold">Feedback Details</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-12">
+                <div class="card shadow-sm border-0">
+                  <div class="mgmt-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 fw-bold text-white"><i class="fas fa-list me-2"></i> Feedback List</h5>
+                    <div class="input-group input-group-sm" style="width: 250px;">
+                      <span class="input-group-text bg-white border-0" style="border-radius: 20px 0 0 20px;"><i class="fa fa-search text-muted"></i></span>
+                      <input type="text" id="feedbackSearch" class="form-control border-0 ps-0" style="border-radius: 0 20px 20px 0;" placeholder="Filter entries..." onkeyup="filterFeedback()">
+                    </div>
+                  </div>
+
+                  <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0" id="feedbackTable">
+                      <thead class="bg-light text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">
+                        <tr>
+                          <th class="ps-4">Patient Name</th>
+                          <th>Email Address</th>
+                          <th>Phone No</th>
+                          <th class="pe-4">Message</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {% for i in r %}
+                        <tr>
+                          <td class="ps-4">
+                            <span class="fw-bold text-navy">{{ i.name }}</span>
+                          </td>
+                          <td class="text-muted small">{{ i.email }}</td>
+                          <td><span class="dept-badge">{{ i.phone }}</span></td>
+                          <td class="pe-4">
+                            <div class="msg-content">
+                              {{ i.message }}
+                            </div>
+                          </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                          <td colspan="4" class="text-center py-5 text-muted">
+                             <i class="fas fa-comment-slash d-block mb-3 opacity-25" style="font-size: 3rem;"></i>
+                             No feedback records found.
+                          </td>
+                        </tr>
+                        {% endfor %}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="{% static 'Admhome/js/core/jquery-3.7.1.min.js' %}"></script>
+    <script src="{% static 'Admhome/js/core/popper.min.js' %}"></script>
+    <script src="{% static 'Admhome/js/core/bootstrap.min.js' %}"></script>
+    <script src="{% static 'Admhome/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js' %}"></script>
+    <script src="{% static 'Admhome/js/kaiadmin.min.js' %}"></script>
+
+    <script>
+      function filterFeedback() {
+        let input = document.getElementById("feedbackSearch");
+        let filter = input.value.toLowerCase();
+        let rows = document.querySelectorAll("#feedbackTable tbody tr");
+
+        rows.forEach(row => {
+          let nameText = row.cells[0].innerText.toLowerCase();
+          let emailText = row.cells[1].innerText.toLowerCase();
+          if (nameText.includes(filter) || emailText.includes(filter)) {
+            row.style.display = "";
+          } else {
+            row.style.display = "none";
+          }
+        });
+      }
+    </script>
+</body>
+</html>

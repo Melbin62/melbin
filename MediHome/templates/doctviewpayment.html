@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Financial Records - MediHome</title>
+    <meta content="width=device-width, initial-scale=1.0, shrink-to-fit=no" name="viewport" />
+    {% load static %}
+    <link rel="icon" href="{% static 'Admhome/img/kaiadmin/favicon.ico' %}" type="image/x-icon" />
+
+    <script src="{% static 'Admhome/js/plugin/webfont/webfont.min.js' %}"></script>
+    <script>
+      WebFont.load({
+        google: { families: ["Public Sans:300,400,500,600,700"] },
+        custom: {
+          families: ["Font Awesome 5 Solid", "Font Awesome 5 Regular", "Font Awesome 5 Brands", "simple-line-icons"],
+          urls: ["{% static 'Admhome/css/fonts.min.css' %}"],
+        },
+        active: function () { sessionStorage.fonts = true; },
+      });
+    </script>
+
+    <link rel="stylesheet" href="{% static 'Admhome/css/bootstrap.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'Admhome/css/plugins.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'Admhome/css/kaiadmin.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'Admhome/css/demo.css' %}" />
+
+    <style>
+      /* Brand Consistency */
+      .navbar-brand-custom {
+        font-weight: bold; font-size: 24px;
+        background: linear-gradient(90deg, #48abf7, #00e5ff);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        display: inline-block; padding: 15px 20px;
+      }
+
+      /* Alignment Fix for Heading at Top */
+      .main-panel .page-inner { padding-top: 45px !important; }
+
+      /* Search Bar Style */
+      .search-wrapper { position: relative; max-width: 300px; }
+      .search-wrapper input { border-radius: 20px; padding-left: 35px; border: 1px solid #ebedf2 !important; }
+      .search-wrapper i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #aaa; }
+
+      /* Financial Ledger Styling */
+      .order-card-header {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        padding: 25px; border-radius: 15px 15px 0 0;
+      }
+
+      .stat-pill {
+        background: rgba(255, 193, 7, 0.1); color: #ff9800;
+        border: 1px solid rgba(255, 193, 7, 0.3);
+        font-size: 0.75rem; padding: 5px 15px; border-radius: 50px; font-weight: 600;
+      }
+
+      .payment-row:hover { background-color: #fffdf5 !important; transition: 0.3s; }
+
+      .amount-badge {
+        background-color: #e6fffa; color: #1a202c;
+        font-weight: 800; font-size: 14px; padding: 8px 18px;
+        border-radius: 10px; border: 1px solid #b2f5ea; display: inline-block;
+      }
+
+      .currency-symbol { color: #38b2ac; margin-right: 2px; }
+      .text-id { font-family: 'Courier New', Courier, monospace; color: #6c757d; font-weight: bold; }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="sidebar" data-background-color="dark">
+        <div class="sidebar-logo">
+          <div class="logo-header" data-background-color="dark">
+            <span class="navbar-brand-custom">MediHome</span>
+          </div>
+        </div>
+        <div class="sidebar-wrapper scrollbar scrollbar-inner">
+          <div class="sidebar-content">
+            <ul class="nav nav-secondary">
+              <li class="nav-item">
+                <a href="/"><i class="fas fa-chart-line"></i><p>Dashboard</p></a>
+              </li>
+              <li class="nav-item">
+                <a href="doctviewbookreq"><i class="fas fa-calendar-alt"></i><p>Booking Requests</p></a>
+              </li>
+              <li class="nav-item">
+                <a href="doctviewconfirmbooking"><i class="fas fa-check-circle"></i><p>Confirmed Bookings</p></a>
+              </li>
+              <li class="nav-item">
+                <a href="doctpaymentcompleted"><i class="fas fa-file-invoice-dollar"></i><p>Appointment Log</p></a>
+              </li>
+              <li class="nav-item active">
+                <a href="doctviewpayment"><i class="fas fa-wallet"></i><p>Financial Ledger</p></a>
+              </li>
+                <li class="nav-item">
+                <a href="doctprofile"><i class="fas fa-user-md"></i><p>My Profile</p></a>
+              </li>
+              <li class="nav-item">
+                <a href="logout"><i class="fas fa-sign-out-alt"></i><p>Logout</p></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="main-panel">
+        <div class="container-fluid">
+          <div class="page-inner">
+            <div class="page-header d-flex justify-content-between align-items-center mb-4">
+              <div>
+                <h3 class="fw-bold mb-1">Financial Records</h3>
+                <ul class="breadcrumbs p-0 m-0 d-flex list-unstyled small text-muted">
+                  <li>Dashboard</li>
+                  <li class="mx-2"><i class="fas fa-chevron-right"></i></li>
+                  <li class="text-warning fw-bold">Payment Ledger</li>
+                </ul>
+              </div>
+              <div class="d-flex align-items-center gap-3">
+                <div class="search-wrapper">
+                  <i class="fas fa-search"></i>
+                  <input type="text" id="paymentSearch" class="form-control" placeholder="Search Transactions...">
+                </div>
+                <div class="stat-pill">
+                  <i class="fas fa-wallet me-1"></i> Total: {{ p|length }}
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-12">
+                <div class="card shadow-lg border-0" style="border-radius: 15px;">
+                  <div class="order-card-header d-flex justify-content-between align-items-center">
+                    <div class="text-white">
+                      <h5 class="mb-0 fw-bold"><i class="fas fa-file-invoice-dollar me-2" style="color: #ffc107;"></i> Consultation Payment Registry</h5>
+                      <small style="opacity: 0.7;">Verified financial transactions and fee processing</small>
+                    </div>
+                  </div>
+
+                  <div class="table-responsive">
+                    <table class="table align-middle mb-0" id="paymentTable">
+                      <thead class="bg-light text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">
+                        <tr>
+                          <th>Patient Details</th>
+                          <th>Contact Email</th>
+                          <th>Transaction Date</th>
+                          <th class="pe-4 text-end">Consultation Fee</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {% for i in p %}
+                        <tr class="payment-row">
+                          <td>
+                            <div class="fw-bold text-dark">{{ i.booking.patient.name }}</div>
+                            <small class="text-muted">Booking ID: {{ i.booking.id }}</small>
+                          </td>
+                          <td>
+                            <span class="text-muted"><i class="far fa-envelope me-1"></i>{{ i.booking.patient.email }}</span>
+                          </td>
+                          <td>
+                            <div class="fw-bold text-dark">{{ i.date }}</div>
+                            <small class="text-muted"><i class="fas fa-check-circle text-success small me-1"></i>Processed</small>
+                          </td>
+                          <td class="pe-4 text-end">
+                            <div class="amount-badge shadow-sm">
+                              <span class="currency-symbol">₹</span>{{ i.booking.doctor.consultfee }}
+                            </div>
+                          </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                          <td colspan="5" class="text-center py-5">
+                            <i class="fas fa-search-dollar fa-3x mb-3 text-muted" style="opacity: 0.3;"></i>
+                            <p class="text-muted">No payment transactions found.</p>
+                          </td>
+                        </tr>
+                        {% endfor %}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="{% static 'Admhome/js/core/jquery-3.7.1.min.js' %}"></script>
+    <script src="{% static 'Admhome/js/core/popper.min.js' %}"></script>
+    <script src="{% static 'Admhome/js/core/bootstrap.min.js' %}"></script>
+    <script src="{% static 'Admhome/js/kaiadmin.min.js' %}"></script>
+
+    <script>
+      $(document).ready(function(){
+        $("#paymentSearch").on("keyup", function() {
+          var value = $(this).val().toLowerCase();
+          $("#paymentTable tbody tr").filter(function() {
+            $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

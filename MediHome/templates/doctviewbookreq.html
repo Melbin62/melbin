@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Doctor Dashboard - MediHome</title>
+    {% load static %}
+    <meta content="width=device-width, initial-scale=1.0, shrink-to-fit=no" name="viewport" />
+    <link rel="icon" href="{% static 'Admhome/img/kaiadmin/favicon.ico' %}" type="image/x-icon" />
+
+    <script src="{% static 'Admhome/js/plugin/webfont/webfont.min.js' %}"></script>
+    <script>
+      WebFont.load({
+        google: { families: ["Public Sans:300,400,500,600,700"] },
+        custom: {
+          families: ["Font Awesome 5 Solid", "Font Awesome 5 Regular", "Font Awesome 5 Brands", "simple-line-icons"],
+          urls: ["{% static 'Admhome/css/fonts.min.css' %}"],
+        },
+        active: function () { sessionStorage.fonts = true; },
+      });
+    </script>
+
+    <link rel="stylesheet" href="{% static 'Admhome/css/bootstrap.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'Admhome/css/plugins.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'Admhome/css/kaiadmin.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'Admhome/css/demo.css' %}" />
+
+    <style>
+      /* MediHome Brand Consistency */
+      .navbar-brand-custom {
+        font-weight: bold;
+        font-size: 24px;
+        background: linear-gradient(90deg, #48abf7, #00e5ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: inline-block;
+        padding: 15px 20px;
+      }
+
+      /* Your requested padding */
+      .main-panel .page-inner { padding-top: 45px !important; }
+
+      /* Logistics-Inspired Medical Dashboard Styling */
+      .order-card-header {
+        background: linear-gradient(135deg, #2c4964 0%, #1a3044 100%);
+        padding: 25px;
+        border-radius: 15px 15px 0 0;
+      }
+
+      .stat-pill {
+        background: rgba(63, 187, 192, 0.15);
+        color: #3fbbc0;
+        border: 1px solid rgba(63, 187, 192, 0.3);
+        font-size: 0.75rem;
+        padding: 5px 15px;
+        border-radius: 50px;
+        font-weight: 600;
+      }
+
+      .patient-thumb {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        border: 2px solid #fff;
+      }
+
+      .table-hover tbody tr:hover {
+        background-color: #f8fbff !important;
+        transition: 0.3s;
+      }
+
+      .btn-action-success { background-color: #3fbbc0; border: none; border-radius: 8px; padding: 6px 14px; font-weight: 600; color: white; font-size: 12px; }
+      .btn-action-danger { background-color: #e74c3c; border: none; border-radius: 8px; padding: 6px 14px; font-weight: 600; color: white; font-size: 12px; }
+      .badge-schedule { background-color: rgba(63, 187, 192, 0.1); color: #1a3044; font-weight: 700; border: 1px solid rgba(63, 187, 192, 0.4); }
+
+      /* Search Bar Style */
+      .search-wrapper { position: relative; max-width: 300px; }
+      .search-wrapper input { border-radius: 20px; padding-left: 35px; border: 1px solid #ebedf2 !important; }
+      .search-wrapper i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #aaa; }
+
+      /* Prevent Table Scroll by wrapping content */
+      .table td { white-space: normal !important; word-wrap: break-word; vertical-align: middle; }
+      .table-responsive { overflow-x: hidden !important; }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="sidebar" data-background-color="dark">
+        <div class="sidebar-logo">
+          <div class="logo-header" data-background-color="dark">
+            <span class="navbar-brand-custom">MediHome</span>
+          </div>
+        </div>
+        <div class="sidebar-wrapper scrollbar scrollbar-inner">
+          <div class="sidebar-content">
+            <ul class="nav nav-secondary">
+              <li class="nav-item">
+                <a href="/"><i class="fas fa-chart-line"></i><p>Dashboard</p></a>
+              </li>
+              <li class="nav-item active">
+                <a href="doctviewbookreq"><i class="fas fa-calendar-alt"></i><p>Booking Requests</p></a>
+              </li>
+              <li class="nav-item">
+                <a href="doctviewconfirmbooking"><i class="fas fa-check-circle"></i><p>Confirmed Bookings</p></a>
+              </li>
+              <li class="nav-item">
+                <a href="doctpaymentcompleted"><i class="fas fa-file-invoice-dollar"></i><p>Appointment Log</p></a>
+              </li>
+                <li class="nav-item ">
+                <a href="doctviewpayment"><i class="fas fa-wallet"></i><p>Financial Ledger</p></a>
+              </li>
+              <li class="nav-item">
+                <a href="doctprofile"><i class="fas fa-user-md"></i><p>My Profile</p></a>
+              </li>
+              <li class="nav-item">
+                <a href="logout"><i class="fas fa-sign-out-alt"></i><p>Logout</p></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="main-panel">
+        <div class="container-fluid">
+          <div class="page-inner">
+            <div class="page-header d-flex justify-content-between align-items-center mb-4">
+              <div>
+                <h3 class="fw-bold mb-1">Appointment Logistics</h3>
+                <ul class="breadcrumbs p-0 m-0 d-flex list-unstyled small text-muted">
+                  <li>Dashboard</li>
+                  <li class="mx-2"><i class="fas fa-chevron-right"></i></li>
+                  <li class="text-primary fw-bold">Booking Requests</li>
+                </ul>
+              </div>
+              <div class="d-flex align-items-center gap-3">
+                <div class="search-wrapper">
+                  <i class="fas fa-search"></i>
+                  <input type="text" id="patientSearch" class="form-control" placeholder="Search Patients...">
+                </div>
+                <div class="stat-pill"><i class="fas fa-clock me-1"></i> {{ bookings|length }} Active Requests</div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-12">
+                <div class="card shadow-lg border-0" style="border-radius: 15px;">
+                  <div class="order-card-header d-flex justify-content-between align-items-center">
+                    <div class="text-white">
+                      <h5 class="mb-0 fw-bold"><i class="fas fa-hospital-user me-2" style="color: #3fbbc0;"></i> Patient Consultation Registry</h5>
+                      <small style="opacity: 0.7;">Dispatch medical priority and manage appointment confirmations</small>
+                    </div>
+                  </div>
+
+                  <div class="table-responsive">
+                    <table class="table align-middle mb-0" id="bookingTable" style="font-size: 13.5px;">
+                      <thead class="bg-light text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">
+                        <tr>
+                          <th class="ps-4">Patient Profile</th>
+                          <th>Bio/Contact</th>
+                          <th>Health Metrics</th>
+                          <th>Location</th>
+                          <th>Schedule</th>
+                          <th>Message</th>
+                          <th class="text-center">Status</th>
+                          <th class="pe-4 text-end">Action Management</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {% for i in bookings %}
+                        <tr class="table-hover">
+                          <td class="ps-4">
+                            <div class="d-flex align-items-center">
+                              <a href="{{ i.patient.photo.url }}" download class="me-3">
+                                <img src="{{ i.patient.photo.url }}" class="patient-thumb" alt="Patient">
+                              </a>
+                              <div class="fw-bold text-dark">{{ i.patient.name }},{{ i.id }}</div>
+                            </div>
+                          </td>
+                          <td>
+                            <div class="text-dark" style="line-height: 1.4;">
+                              <i class="fas fa-envelope-open me-1 text-muted" style="font-size: 11px;"></i> {{ i.patient.email }}<br>
+                              <i class="fas fa-phone-alt me-1 text-muted" style="font-size: 11px;"></i> {{ i.patient.phno }}
+                            </div>
+                          </td>
+                          <td>
+                            <span class="badge bg-light text-danger border fw-bold mb-1">{{ i.patient.bloodgroup }}</span><br>
+                            <small class="text-muted fw-bold">{{ i.patient.age }} Yrs • {{ i.patient.gender }}</small>
+                          </td>
+                          <td style="max-width: 150px;">
+                            <a href="https://www.google.com/maps/search/?api=1&query={{ i.patient.location|urlencode }}" target="_blank" class="text-info fw-bold text-decoration-none">
+                              <i class="fas fa-map-marked-alt"></i> {{ i.patient.district }}
+                            </a><br>
+                            <small class="text-muted" style="font-size: 10px;">{{ i.patient.address }}</small>
+                          </td>
+                          <td>
+                            <div class="fw-bold text-dark">{{ i.date }}</div>
+                            <span class="badge badge-schedule px-2">{{ i.time }}</span>
+                          </td>
+                          <td style="max-width: 150px;">
+                            <div class="text-muted small">{{ i.message }}</div>
+                          </td>
+                          <td class="text-center">
+                            <span class="fw-bold {% if i.status == 'Pending' %}text-warning{% else %}text-success{% endif %}">
+                              <i class="fas fa-spinner fa-spin me-1"></i> {{ i.status }}
+                            </span>
+                          </td>
+                          <td class="pe-4 text-end">
+                            <div class="d-flex gap-2 justify-content-end">
+                              <form method="POST" action="doctpatapprove">
+                                {% csrf_token %}
+                                <input type="hidden" name="patientid" value="{{ i.patient.id }}">
+                                <input type="hidden" name="bookingid" value="{{ i.id }}">
+
+                                <button type="submit" class="btn-action-success shadow-sm">Accept</button>
+                              </form>
+                              <form method="POST" action="doctpatreject">
+                                {% csrf_token %}
+                                <input type="hidden" name="patientid" value="{{ i.patient.id }}">
+                                <input type="hidden" name="bookingid" value="{{ i.id }}">
+
+                                <button type="submit" class="btn-action-danger shadow-sm">Reject</button>
+                              </form>
+                            </div>
+                          </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="8" class="text-center py-5 text-muted">No new requests in queue.</td></tr>
+                        {% endfor %}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="{% static 'Admhome/js/core/jquery-3.7.1.min.js' %}"></script>
+    <script src="{% static 'Admhome/js/core/popper.min.js' %}"></script>
+    <script src="{% static 'Admhome/js/core/bootstrap.min.js' %}"></script>
+    <script src="{% static 'Admhome/js/kaiadmin.min.js' %}"></script>
+
+    <script>
+      $(document).ready(function(){
+        $("#patientSearch").on("keyup", function() {
+          var value = $(this).val().toLowerCase();
+          $("#bookingTable tbody tr").filter(function() {
+            $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

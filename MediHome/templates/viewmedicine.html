@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>View Medicine - MediHome</title>
+    <meta content="width=device-width, initial-scale=1.0, shrink-to-fit=no" name="viewport" />
+    {% load static %}
+    <link rel="icon" href="{% static 'Admhome/img/kaiadmin/favicon.ico' %}" type="image/x-icon" />
+
+    <script src="{% static 'Admhome/js/plugin/webfont/webfont.min.js' %}"></script>
+    <script>
+      WebFont.load({
+        google: { families: ["Public Sans:300,400,500,600,700"] },
+        custom: {
+          families: ["Font Awesome 5 Solid", "Font Awesome 5 Regular", "Font Awesome 5 Brands", "simple-line-icons"],
+          urls: ["{% static 'Admhome/css/fonts.min.css' %}"],
+        },
+        active: function () { sessionStorage.fonts = true; },
+      });
+    </script>
+
+    <link rel="stylesheet" href="{% static 'Admhome/css/bootstrap.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'Admhome/css/plugins.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'Admhome/css/kaiadmin.min.css' %}" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+
+    <style>
+      /* Moves content to top */
+      .main-panel .page-inner { padding-top: 45px !important; }
+
+      /* Original Colors & Brand Styling */
+      .navbar-brand-custom {
+        font-weight: bold; font-size: 24px;
+        background: linear-gradient(90deg, #48abf7, #00e5ff);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        display: inline-block;
+      }
+
+      .table thead th {
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 12px;
+        letter-spacing: 0.5px;
+        color: #2c4964;
+        padding: 15px 10px;
+      }
+
+      .btn-outline-primary { color: #3fbbc0; border-color: #3fbbc0; }
+      .btn-outline-primary:hover { background-color: #3fbbc0; border-color: #3fbbc0; color: white; }
+
+      /* Search Styling */
+      .search-wrapper { position: relative; width: 300px; }
+      .search-wrapper i {
+        position: absolute; left: 15px; top: 50%;
+        transform: translateY(-50%); color: #3fbbc0;
+      }
+      .search-input {
+        border-radius: 20px;
+        padding-left: 40px;
+        border: 1.5px solid #e1e8ef;
+      }
+      .search-input:focus { border-color: #3fbbc0; box-shadow: none; }
+
+      .med-img-table {
+        width: 50px; height: 50px;
+        object-fit: cover; border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="sidebar" data-background-color="dark">
+        <div class="sidebar-logo">
+          <div class="logo-header" data-background-color="dark">
+            <span class="navbar-brand-custom">MediHome</span>
+
+          </div>
+        </div>
+        <div class="sidebar-wrapper scrollbar scrollbar-inner">
+          <div class="sidebar-content">
+            <ul class="nav nav-secondary">
+              <li class="nav-item">
+                <a href="/"><i class="fas fa-chart-line"></i><p>Dashboard</p></a>
+              </li>
+              <li class="nav-item active submenu">
+                <a data-bs-toggle="collapse" href="#base" aria-expanded="true">
+                  <i class="fas fa-pills"></i><p>Medicine</p><span class="caret"></span>
+                </a>
+                <div class="collapse show" id="base">
+                  <ul class="nav nav-collapse">
+                    <li><a href="addmedicine"><span class="sub-item">Add Medicine</span></a></li>
+                    <li class="active"><a href="viewmedicine"><span class="sub-item">View Medicine</span></a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item ">
+                <a data-bs-toggle="collapse" href="#forms" aria-expanded="true">
+                  <i class="fas fa-truck"></i><p>Medicine Orders</p><span class="caret"></span>
+                </a>
+                <div class="collapse " id="forms">
+                  <ul class="nav nav-collapse">
+                    <li ><a href="pharmmedicinebooking"><span class="sub-item">Booking Requests</span></a></li>
+                    <li><a href="pharmconfirmbooking"><span class="sub-item">Confirmed Bookings</span></a></li>
+                    <li><a href="pharmorderassigning"><span class="sub-item">Order Assinging</span></a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a href="pharmacyprofile"><i class="fas fa-user-circle"></i><p>Profile</p></a>
+              </li>
+              <li class="nav-item">
+                <a href="logout"><i class="fas fa-sign-out-alt"></i><p>Logout</p></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="main-panel">
+        <div class="container-fluid">
+          <div class="page-inner">
+            <div class="page-header d-flex justify-content-between align-items-center mb-4">
+              <div>
+                <h3 class="fw-bold mb-1">Medicine Registry</h3>
+                <h6 class="op-7 mb-0">Manage and search your current pharmaceutical inventory</h6>
+              </div>
+              <div class="search-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" id="medSearch" class="form-control search-input" placeholder="Search medicines..." onkeyup="filterTable()">
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-12">
+                <div class="card shadow-sm border-0" style="border-radius: 15px; overflow: hidden;">
+                  <div class="card-header d-flex justify-content-between align-items-center" style="background: #2c4964; padding: 20px;">
+                    <div class="card-title text-white fw-bold mb-0">
+                      <i class="bi bi-capsule me-2" style="color: #3fbbc0;"></i> Medicine Inventory
+                    </div>
+                    <a href="addmedicine" class="btn btn-sm btn-light rounded-pill px-3 fw-bold">
+                      <i class="bi bi-plus-lg"></i> Add New
+                    </a>
+                  </div>
+
+                  <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0" id="medTable" style="font-size: 14px;">
+                      <thead class="table-light">
+                        <tr>
+                          <th class="ps-4">Image</th>
+                          <th>Medicine Details</th>
+                          <th>Price (MRP)</th>
+                          <th>Stock</th>
+                          <th>Expiry</th>
+                          <th class="text-center">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {% for i in r %}
+                        <tr>
+                          <td class="ps-4">
+                            <img src="{{ i.medicine_image.url }}" class="med-img-table border" onclick="window.open(this.src)">
+                          </td>
+                          <td>
+                            <div class="fw-bold" style="color: #2c4964;">{{ i.medname }}</div>
+                            <small class="text-muted">{{ i.generic_name }}</small>
+                            <div class="text-info small fw-semibold">{{ i.dosage }}</div>
+                          </td>
+                          <td class="fw-bold" style="color: #3fbbc0;">₹{{ i.price }}</td>
+                          <td>
+                            {% if i.stock < 10 %}
+                              <span class="text-danger fw-bold"><i class="bi bi-exclamation-triangle-fill"></i> {{ i.stock }}</span>
+                            {% else %}
+                              <span class="text-success fw-bold">{{ i.stock }}</span>
+                            {% endif %}
+                          </td>
+                          <td>{{ i.expiry_date }}</td>
+                          <td class="text-center">
+                            <div class="d-flex justify-content-center gap-2">
+                              <form method="POST" action="viewmedicine">
+                                {% csrf_token %}
+                                <input type="hidden" name="id" value="{{ i.id }}">
+                                <button type="submit" class="btn btn-sm btn-outline-primary" style="border-radius: 8px;"><i class="bi bi-pencil-square"></i></button>
+                              </form>
+                              <form method="POST" action="deletemedicine" onsubmit="return confirm('Archive this product?');">
+                                {% csrf_token %}
+                                <input type="hidden" name="id" value="{{ i.id }}">
+                                <button type="submit" class="btn btn-sm btn-outline-danger" style="border-radius: 8px;"><i class="bi bi-trash3"></i></button>
+                              </form>
+                            </div>
+                          </td>
+                        </tr>
+                        {% endfor %}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="{% static 'Admhome/js/core/jquery-3.7.1.min.js' %}"></script>
+    <script src="{% static 'Admhome/js/core/popper.min.js' %}"></script>
+    <script src="{% static 'Admhome/js/core/bootstrap.min.js' %}"></script>
+    <script src="{% static 'Admhome/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js' %}"></script>
+    <script src="{% static 'Admhome/js/kaiadmin.min.js' %}"></script>
+
+    <script>
+      function filterTable() {
+        let input = document.getElementById("medSearch");
+        let filter = input.value.toLowerCase();
+        let rows = document.querySelectorAll("#medTable tbody tr");
+        rows.forEach(row => {
+          row.style.display = row.innerText.toLowerCase().includes(filter) ? "" : "none";
+        });
+      }
+    </script>
+  </body>
+</html>

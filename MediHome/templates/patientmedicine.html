@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>MediHome</title>
+  {% load static %}
+  <link href="{% static 'Patienthome/img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Montserrat:wght@300;400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <link href="{% static 'Patienthome/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'Patienthome/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'Patienthome/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+  <link href="{% static 'Patienthome/vendor/fontawesome-free/css/all.min.css' %}" rel="stylesheet">
+  <link href="{% static 'Patienthome/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+
+  <link href="{% static 'Patienthome/css/main.css' %}" rel="stylesheet">
+
+  <style>
+    /* Center Heading Style */
+    .section-title-center {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .section-title-center h2 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #2c4964;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 10px;
+      margin-bottom: 5px;
+    }
+    /* Updated for full underline */
+    .section-title-center h2::after {
+      content: "";
+      position: absolute;
+      display: block;
+      width: 100%; /* Changed from 50px to 100% */
+      height: 3px;
+      background: #3fbbc0;
+      bottom: 0;
+      left: 0;    /* Adjusted to start from the left edge */
+    }
+
+    /* Search Box - Left Aligned */
+    .search-box { position: relative; width: 100%; max-width: 350px; }
+    .search-box i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #6c757d; z-index: 5; }
+    .search-box .form-control { padding-left: 45px; border-radius: 30px; border: 1px solid #eef2f6; height: 48px; }
+
+    /* Premium Card */
+    .medicine-card-premium {
+      background: #ffffff;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid #eef2f6;
+      transition: all 0.3s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .medicine-card-premium:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.05); border-color: #3fbbc0; }
+
+    .card-image-area { background-color: #f8fafc; padding: 30px; text-align: center; position: relative; }
+    .card-image-area img { height: 120px; transition: transform 0.5s ease; width: auto; object-fit: contain; }
+
+    .card-details { padding: 20px; flex-grow: 1; text-align: center; }
+    .med-name { font-size: 1.1rem; color: #2c4964; }
+  </style>
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header fixed-top">
+    <div class="branding d-flex align-items-center">
+      <div class="container position-relative d-flex align-items-center justify-content-between">
+        <a href="/" class="logo d-flex align-items-center">
+          <h1 class="sitename">MediHome</h1>
+        </a>
+
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="patientdoct">Doctors</a></li>
+            <li><a href="patientbookingstatus">Booking Status</a></li>
+            <li><a href="patientmedicine" class="active">Pharmacy</a></li>
+            <li><a href="medicinestatus">Medicine Status</a></li>
+            <li class="dropdown"><a href="#">Feedback</a>
+              <ul>
+                <li><a href="feedback">Send</a></li>
+                <li><a href="viewfeedback">View</a></li>
+              </ul>
+            </li>
+            <li class="dropdown">
+              <a href="#" style="display:flex; align-items:center; gap:6px;">
+                <img src="{{ patient.photo.url }}" style="width:32px; height:32px; border-radius:50%; object-fit:cover;">
+              </a>
+              <ul>
+                <li><a href="patientprofile">View Profile</a></li>
+                <li><a href="logout">Logout</a></li>
+              </ul>
+            </li>
+          </ul>
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main pt-5 ">
+    <section class="py-4" style="background: linear-gradient(0deg, #f4f7ff 0%, #ffffff 100%);">
+
+       <div class="container section-title mt-5" data-aos="fade-up">
+  <h2 style="font-weight: 700; color: #1a335d; letter-spacing: 0.5px;">Registered Pharmacies</h2>
+  <p class="text-muted mt-2">Explore our network of certified pharmacies providing genuine medicines and healthcare essentials.</p>
+</div>
+
+        <div class="container">
+
+        <div class="row mb-4">
+          <div class="col-md-5 col-lg-4">
+            <div class="search-box">
+              <i class="bi bi-search"></i>
+              <input type="text" id="medicineSearch" class="form-control shadow-sm" placeholder="Search pharmacies...">
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4" id="medicineGrid">
+          {% for i in r %}
+          <div class="col-lg-3 col-md-6 medicine-item">
+            <div class="medicine-card-premium position-relative">
+              <div class="card-image-area">
+                {% if i.photo %}
+                <img src="{{ i.photo.url }}" alt="{{ i.pharmname }}">
+                {% else %}
+                <img src="https://via.placeholder.com/150" alt="No Image">
+                {% endif %}
+              </div>
+
+              <div class="card-details">
+                <h5 class="fw-bold mb-0 med-name"><i class="bi bi-shop me-1"></i> {{ i.pharmname }}</h5>
+                <p class="text-muted small mt-1 mb-0">{{ i.district }}</p>
+                <a href="pharmdetails/{{i.pk}}" class="stretched-link"></a>
+              </div>
+            </div>
+          </div>
+          {% empty %}
+          <div class="col-12 text-center py-5">
+             <p class="text-muted">No pharmacies found.</p>
+          </div>
+          {% endfor %}
+
+          <div id="noResults" class="col-12 text-center py-5" style="display: none;">
+            <i class="bi bi-search text-muted" style="font-size: 3rem;"></i>
+            <h4 class="mt-3 text-secondary">No matching pharmacies found</h4>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const searchInput = document.getElementById('medicineSearch');
+      const medicineItems = document.querySelectorAll('.medicine-item');
+      const noResults = document.getElementById('noResults');
+
+      searchInput.addEventListener('input', function() {
+        const query = this.value.toLowerCase().trim();
+        let hasResults = false;
+
+        medicineItems.forEach(item => {
+          const medName = item.querySelector('.med-name').textContent.toLowerCase();
+          const district = item.querySelector('.text-muted').textContent.toLowerCase();
+
+          if (medName.includes(query) || district.includes(query)) {
+            item.style.display = 'block';
+            hasResults = true;
+          } else {
+            item.style.display = 'none';
+          }
+        });
+
+        noResults.style.display = hasResults ? 'none' : 'block';
+      });
+    });
+  </script>
+
+</body>
+</html>

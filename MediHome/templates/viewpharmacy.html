@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Pharmacy Asset Management - MediHome</title>
+    <meta content="width=device-width, initial-scale=1.0, shrink-to-fit=no" name="viewport" />
+     {% load static %}
+    <link rel="icon" href="{% static 'Admhome/img/kaiadmin/favicon.ico' %}" type="image/x-icon" />
+
+    <script src="{% static 'Admhome/js/plugin/webfont/webfont.min.js' %}"></script>
+    <script>
+      WebFont.load({
+        google: { families: ["Public Sans:300,400,500,600,700"] },
+        custom: {
+          families: ["Font Awesome 5 Solid", "Font Awesome 5 Regular", "Font Awesome 5 Brands", "simple-line-icons"],
+          urls: ["{% static 'Admhome/css/fonts.min.css' %}"],
+        },
+        active: function () { sessionStorage.fonts = true; },
+      });
+    </script>
+
+    <link rel="stylesheet" href="{% static 'Admhome/css/bootstrap.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'Admhome/css/plugins.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'Admhome/css/kaiadmin.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'Admhome/css/demo.css' %}" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="sidebar" data-background-color="dark">
+        <div class="sidebar-logo">
+          <div class="logo-header" data-background-color="dark">
+            <span class="navbar-brand" style="
+                  font-weight: bold;
+                  font-size: 24px;
+                  background: linear-gradient(90deg, #48abf7, #00e5ff);
+                  -webkit-background-clip: text;
+                  -webkit-text-fill-color: transparent;
+                  display: inline-block;
+                ">
+                  MediHome
+            </span>
+
+            <button class="topbar-toggler more"><i class="gg-more-vertical-alt"></i></button>
+          </div>
+        </div>
+
+        <div class="sidebar-wrapper scrollbar scrollbar-inner">
+          <div class="sidebar-content">
+            <ul class="nav nav-secondary">
+              <li class="nav-item">
+                <a href="/"><i class="fas fa-chart-line"></i><p>Dashboard</p></a>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#doct"><i class="fas fa-user-md"></i><p>Doctor</p><span class="caret"></span></a>
+                <div class="collapse" id="doct">
+                  <ul class="nav nav-collapse">
+                    <li><a href="doctreq"><span class="sub-item">Request</span></a></li>
+                    <li><a href="viewdoctor"><span class="sub-item">View Doctor</span></a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item active submenu">
+                <a data-bs-toggle="collapse" href="#pharm" aria-expanded="true"><i class="fas fa-pills"></i><p>Pharmacy</p><span class="caret"></span></a>
+                <div class="collapse show" id="pharm">
+                  <ul class="nav nav-collapse">
+                    <li><a href="pharmreq"><span class="sub-item">Request</span></a></li>
+                    <li class="active"><a href="viewpharmacy"><span class="sub-item">View Pharmacy</span></a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#delivery"><i class="fas fa-shipping-fast"></i><p>Delivery Boy</p><span class="caret"></span></a>
+                <div class="collapse" id="delivery">
+                  <ul class="nav nav-collapse">
+                    <li><a href="deliveryreq"><span class="sub-item">Request</span></a></li>
+                    <li><a href="viewdeliveryboy"><span class="sub-item">View DeliveryBoy</span></a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#dist_dept"><i class="fas fa-map-marked-alt"></i><p>Location & Dept</p><span class="caret"></span></a>
+                <div class="collapse" id="dist_dept">
+                  <ul class="nav nav-collapse">
+                    <li><a href="viewdistrict"><span class="sub-item">District</span></a></li>
+                    <li><a href="viewdepartment"><span class="sub-item">Department</span></a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#report">
+                  <i class="fas fa-file-medical-alt"></i>
+                  <p>Reports</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse" id="report">
+                  <ul class="nav nav-collapse">
+                    <li><a href="reportdoctor"><span class="sub-item">Doctor Report</span></a></li>
+                    <li><a href="reportpharm"><span class="sub-item">Pharmacy Report</span></a></li>
+                  </ul>
+                </div>
+              </li>
+                <li class="nav-item ">
+                <a href="adminviewfeedback">
+                  <i class="fas fa-comments"></i>
+                  <p>View Feedback</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="logout"><i class="fas fa-sign-out-alt"></i><p>Logout</p></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="main-panel">
+        <style>
+          .main-panel .page-inner { padding-top: 45px !important; }
+          .mgmt-card-header { background: linear-gradient(135deg, #2c4964 0%, #1a3044 100%); padding: 25px; border-radius: 15px 15px 0 0; }
+          .license-thumb { width: 50px; height: 50px; object-fit: cover; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border: 2px solid #fff; }
+          .table-hover tbody tr:hover { background-color: #f8fbff !important; transition: 0.3s; }
+          .btn-warning-custom { background-color: #f39c12; border: none; border-radius: 8px; padding: 6px 14px; font-weight: 600; color: white; font-size: 12px; }
+          .btn-remove-custom { background-color: #e74c3c; border: none; border-radius: 8px; padding: 6px 14px; font-weight: 600; color: white; font-size: 12px; }
+          .badge-loc { background-color: rgba(63, 187, 192, 0.1); color: #1a3044; font-weight: 700; border: 1px solid rgba(63, 187, 192, 0.4); }
+        </style>
+
+        <div class="container-fluid">
+          <div class="page-inner">
+            <div class="page-header d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <h3 class="fw-bold mb-1">Pharmacy Asset Management</h3>
+                <ul class="breadcrumbs p-0 m-0 d-flex list-unstyled small text-muted">
+                  <li>Administration</li>
+                  <li class="mx-2"><i class="fas fa-chevron-right"></i></li>
+                  <li class="text-primary fw-bold">Active Outlets</li>
+                </ul>
+              </div>
+
+              <div class="d-flex align-items-center gap-3">
+                <div class="input-group" style="width: 280px;">
+                  <span class="input-group-text bg-white border-end-0" style="border-radius: 20px 0 0 20px;">
+                    <i class="fa fa-search text-muted"></i>
+                  </span>
+                  <input type="text" id="pharmSearch" class="form-control border-start-0 ps-0" placeholder="Search pharmacy, owner..." style="border-radius: 0 20px 20px 0;" onkeyup="filterPharmacies()">
+                </div>
+                <span class="badge badge-primary rounded-pill px-3 shadow-sm">{{ r|length }} Registered Outlets</span>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-12">
+                <div class="card shadow-lg border-0" style="border-radius: 15px;">
+                  <div class="mgmt-card-header d-flex justify-content-between align-items-center">
+                    <div class="text-white">
+                      <h5 class="mb-0 fw-bold"><i class="fas fa-tasks me-2" style="color: #3fbbc0;"></i> Regulatory Oversight Portal</h5>
+                      <small style="opacity: 0.7;">Monitor operational pharmacies, dispatch compliance warnings, or revoke licenses</small>
+                    </div>
+                  </div>
+
+                  <div class="table-responsive">
+                    <table class="table align-middle mb-0" id="pharmTable" style="font-size: 13.5px;">
+                      <thead class="bg-light text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">
+                        <tr>
+                          <th class="ps-4">Pharmacy Details</th>
+                          <th>Owner Info</th>
+                          <th>Region</th>
+                          <th>Contact</th>
+                          <th>Credentials</th>
+                          <th class="text-center">Issuance</th>
+                          <th class="pe-4 text-end">Management</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {% for i in r %}
+                        <tr class="table-hover">
+                          <td class="ps-4">
+                            <div class="d-flex align-items-center">
+                              <div class="avatar avatar-sm me-3">
+                                    <img src="{{i.photo.url}}"
+                                         alt="Pharmacy Photo"
+                                         style="width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 2px solid #eee;">
+                                </div>
+                                  <div>
+                                <div class="fw-bold text-dark">{{ i.pharmname }}</div>
+
+                              </div>
+                            </div>
+                          </td>
+                          <td>
+                            <div class="fw-bold text-dark">{{ i.ownername }}</div>
+                            <small class="text-muted" style="font-size: 11px;">Licensed Proprietor</small>
+                          </td>
+                          <td>
+                            <div class="fw-bold text-dark"><i class="fas fa-map-marker-alt text-danger me-1"></i> {{ i.district }}</div>
+                            <div class="text-muted" style="font-size: 10px; max-width: 150px; line-height: 1.2;">{{ i.address }}</div>
+                          </td>
+                          <td>
+                            <div class="text-dark">
+                              <i class="fas fa-envelope me-1 text-muted" style="font-size: 11px;"></i> {{ i.email }}<br>
+                              <i class="fas fa-phone-alt me-1 text-muted" style="font-size: 11px;"></i> {{ i.phno }}
+                            </div>
+                          </td>
+                          <td>
+                            <a href="{{ i.licensephoto.url }}" download class="text-decoration-none fw-bold text-info">
+                                <i class="fas fa-file-contract me-1"></i> LICENSE
+                            </a>
+                          </td>
+                          <td class="text-center">
+                            <form method="POST" action="warningpharm">
+                              {% csrf_token %}
+                              <input type="hidden" name="pharmname" value="{{ i.pharmname }}">
+                              <input type="hidden" name="email" value="{{ i.email }}">
+                              <button type="submit" class="btn-warning-custom shadow-sm">
+                                <i class="fas fa-exclamation-triangle me-1"></i> Warning
+                              </button>
+                            </form>
+                          </td>
+                          <td class="pe-4 text-end">
+                            <form method="POST" action="removepharm">
+                              {% csrf_token %}
+                              <input type="hidden" name="email" value="{{ i.email }}">
+                              <button type="submit" class="btn-remove-custom shadow-sm" onclick="return confirm('Are you sure you want to revoke this license?')">
+                                <i class="fas fa-trash-alt me-1"></i> Revoke
+                              </button>
+                            </form>
+                          </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="7" class="text-center py-5">
+                              <p class="text-muted">No active pharmacies found in the registry.</p>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="{% static 'Admhome/js/core/jquery-3.7.1.min.js' %}"></script>
+    <script src="{% static 'Admhome/js/core/popper.min.js' %}"></script>
+    <script src="{% static 'Admhome/js/core/bootstrap.min.js' %}"></script>
+    <script src="{% static 'Admhome/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js' %}"></script>
+    <script src="{% static 'Admhome/js/kaiadmin.min.js' %}"></script>
+
+    <script>
+      function filterPharmacies() {
+        let input = document.getElementById("pharmSearch");
+        let filter = input.value.toLowerCase();
+        let rows = document.querySelectorAll("#pharmTable tbody tr");
+        rows.forEach(row => {
+          let text = row.innerText.toLowerCase();
+          row.style.display = text.includes(filter) ? "" : "none";
+        });
+      }
+    </script>
+  </body>
+</html>

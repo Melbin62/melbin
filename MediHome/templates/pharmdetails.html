@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ pharmacy.pharmname }} | Pharmacy Profile</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #3fbbc0;
+            --secondary: #2c4964;
+            --bg-light: #f8fbff;
+            --text-main: #444;
+            --border-color: #e1e8ef;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            background-image: radial-gradient(#3fbbc015 1px, transparent 1px);
+            background-size: 20px 20px;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            padding: 30px 20px;
+            margin: 0;
+        }
+
+        .profile-card {
+            max-width: 700px; /* Medium width */
+            margin: auto;
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(44, 73, 100, 0.05);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Medium Header Section */
+        .header-section {
+            background: var(--secondary);
+            padding: 30px 25px;
+            position: relative;
+            text-align: center;
+            color: white;
+        }
+
+        .back-link {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            opacity: 0.8;
+            transition: 0.3s;
+        }
+        .back-link:hover { opacity: 1; color: var(--primary); }
+
+        /* Medium Profile Photo */
+        .header-section img {
+            width: 110px; /* Balanced size */
+            height: 110px;
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+            object-fit: cover;
+            background: white;
+            margin-bottom: 12px;
+            padding: 4px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .header-section h2 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .profile-body { padding: 25px 35px; }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 20px 0 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .info-group { display: flex; flex-direction: column; }
+
+        .label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--secondary);
+            opacity: 0.6;
+            margin-bottom: 2px;
+            text-transform: uppercase;
+        }
+
+        .value { font-size: 14px; font-weight: 500; color: var(--secondary); }
+
+        .license-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.3s;
+        }
+        .license-link:hover { color: var(--secondary); }
+
+        /* Medium Upload Box */
+        .upload-box {
+            background: #fcfdfe;
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            transition: 0.3s;
+        }
+        .upload-box i { font-size: 1.5rem !important; }
+        .upload-box p { font-size: 0.8rem; margin-bottom: 10px !important; }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-action {
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.3s;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-secondary-custom { background: #f0f4f8; color: var(--secondary); border: 1px solid var(--border-color); }
+        .btn-primary-custom { background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(63, 187, 192, 0.2); }
+
+        .btn-primary-custom:hover { background: #35a4a9; transform: translateY(-2px); }
+
+        @media (max-width: 600px) {
+            .info-grid { grid-template-columns: 1fr; }
+            .button-group { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="profile-card">
+    <div class="header-section">
+        <a href="javascript:history.back()" class="back-link">
+            <i class="bi bi-chevron-left"></i> Back
+        </a>
+
+        {% if pharmacy.photo %}
+            <img src="{{ pharmacy.photo.url }}" alt="{{ pharmacy.pharmname }}">
+        {% else %}
+            <img src="https://via.placeholder.com/110" alt="No Image">
+        {% endif %}
+
+        <h2>{{ pharmacy.pharmname }}</h2>
+    </div>
+
+    <div class="profile-body">
+
+        <div class="section-title">
+            <i class="bi bi-person-badge"></i> Pharmacy Information
+        </div>
+        <div class="info-grid">
+            <div class="info-group"><div class="label">Owner</div><div class="value">{{ pharmacy.ownername }}</div></div>
+            <div class="info-group"><div class="label">District</div><div class="value">{{ pharmacy.district }}</div></div>
+            <div class="info-group"><div class="label">Phone</div><div class="value">{{ pharmacy.phno }}</div></div>
+            <div class="info-group"><div class="label">Email</div><div class="value">{{ pharmacy.email }}</div></div>
+            <div class="info-group"><div class="label">Address</div><div class="value">{{ pharmacy.address }}</div></div>
+            <div class="info-group">
+                <div class="label">License</div>
+                <div class="value">
+                    {% if pharmacy.licensephoto %}
+                        <a href="{{ pharmacy.licensephoto.url }}" class="license-link" download>
+                            <i class="bi bi-file-earmark-arrow-down"></i> Download PDF
+                        </a>
+                    {% else %}
+                        <span class="text-muted small">Not uploaded</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title">
+            <i class="bi bi-file-earmark-medical"></i> Prescription Upload
+        </div>
+        <form action="/pharmdetails/{{ pharmacy.pk }}" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="upload-box text-center">
+                <i class="bi bi-cloud-arrow-up text-primary mb-2"></i>
+                <p class="text-muted small mb-3">Please upload a valid prescription file</p>
+                <div class="row g-2">
+                    <div class="col-md-5">
+                        <input type="file" name="prescription" class="form-control form-control-sm" required>
+                    </div>
+                    <div class="col-md-7">
+                        <textarea name="notes" class="form-control form-control-sm" placeholder="Additional notes...." rows="1" required></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <a href="/" class="btn-action btn-secondary-custom"><i class="bi bi-house-door"></i> Home</a>
+                <button type="submit" class="btn-action btn-primary-custom"><i class="bi bi-cart-check-fill"></i> Book Medicine</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

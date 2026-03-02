@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Appointment - Clinic Bootstrap Template</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+{% load static %}
+  <!-- Favicons -->
+  <link href="{% static 'Patienthome/img/favicon.png' %}" rel="icon">
+  <link href="{% static 'Patienthome/img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+    rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'Patienthome/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'Patienthome/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'Patienthome/vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'Patienthome/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+  <link href="{% static 'Patienthome/vendor/fontawesome-free/css/all.min.css' %}" rel="stylesheet">
+  <link href="{% static 'Patienthome/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{% static 'Patienthome/css/main.css' %}" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: Clinic
+  * Template URL: https://bootstrapmade.com/clinic-bootstrap-template/
+  * Updated: Jul 23 2025 with Bootstrap v5.3.7
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+
+<body class="appointment-page">
+
+
+
+  <main class="main">
+
+
+    <section id="appointment" class="appointment section py-5" style="background-color: #f0f2f5;">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-xl-10">
+        <div class="card border-0 shadow-lg overflow-hidden" style="border-radius: 30px;">
+          <div class="row g-0">
+
+            <div class="col-lg-4 d-none d-lg-block" style="background: #1a2c4d; padding: 50px 40px; color: #fff;">
+              <h3 class="fw-bold mb-4">Booking Process</h3>
+
+              <div class="booking-timeline">
+                <div class="timeline-item active d-flex mb-4">
+                  <div class="timeline-dot me-3">1</div>
+                  <div>
+                    <h6 class="mb-0 fw-bold">Verification</h6>
+                    <small class="opacity-75">Patient identity confirmed</small>
+                  </div>
+                </div>
+                <div class="timeline-item d-flex mb-4">
+                  <div class="timeline-dot me-3">2</div>
+                  <div>
+                    <h6 class="mb-0 fw-bold">Specialist Info</h6>
+                    <small class="opacity-75">Consulting with your doctor</small>
+                  </div>
+                </div>
+                <div class="timeline-item d-flex">
+                  <div class="timeline-dot-outline me-3">3</div>
+                  <div>
+                    <h6 class="mb-0 fw-bold">Finalize</h6>
+                    <small class="opacity-75">Pick a date and symptoms</small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-auto pt-5">
+                {% for i in r1 %}
+                <div class="p-3 rounded-4" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                  <small class="text-uppercase opacity-50 d-block mb-2">You are booking with:</small>
+                  <h5 class="mb-0 text-info">{{ i.name }}</h5>
+                  <p class="small mb-0">{{ i.department }} Specialist</p>
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="col-lg-8 bg-white p-4 p-md-5">
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold text-dark mb-0">New Appointment</h2>
+                <i class="bi bi-calendar2-plus fs-3 text-primary"></i>
+              </div>
+
+              <form action="booking" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                {% for i in r1 %}
+                <input type="hidden" name="doctid" value="{{i.id}}">
+                <input type="hidden" name="doctname" value="{{i.name}}">
+                <input type="hidden" name="department" value="{{i.department}}">
+                <input type="hidden" name="consultfee" value="{{i.consultfee}}">
+                {% endfor %}
+
+                <div class="row g-4">
+                  {% for i in r2 %}
+                  <div class="col-md-6">
+                    <div class="form-floating">
+                      <input type="text" class="form-control border-0 bg-light" id="name" value="{{i.name}}" readonly>
+                      <label for="name">Patient Name</label>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-floating">
+                      <input type="email" class="form-control border-0 bg-light" id="email" value="{{i.email}}" readonly>
+                      <label for="email">Email Address</label>
+                    </div>
+                  </div>
+                  {% endfor %}
+
+                  <div class="col-md-6">
+                      <div class="form-floating custom-form-group mb-4">
+                        <input type="date" name="date" class="form-control border-bottom-only" id="date" required>
+                        <label for="date">Appointment Date</label>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-floating">
+                      <select class="form-select border-bottom-only" name="time" id="time" required>
+                        <option value="09:00 AM - 11:00 AM">09:00 AM - 11:00 AM</option>
+                        <option value="11:00 AM - 01:00 PM">11:00 AM - 01:00 PM</option>
+                        <option value="02:00 PM - 05:00 PM">02:00 PM - 05:00 PM</option>
+                      </select>
+                      <label for="time">Preferred Shift</label>
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="form-floating">
+                      <textarea name="message" class="form-control border-bottom-only" id="msg" style="height: 120px" placeholder="Write here..." required></textarea>
+                      <label for="msg">Reason for Visit / Symptoms</label>
+                    </div>
+                  </div>
+
+                  <div class="col-12 mt-5">
+                    <button type="submit" class="btn btn-primary btn-lg w-100 py-3 rounded-pill fw-bold shadow">
+                      Secure My Appointment
+                    </button>
+                    <p class="text-center text-muted mt-3 small">
+                      <i class="bi bi-clock me-1"></i> Confirmation takes Some Time.
+                    </p>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Modern Timeline Styles */
+  .timeline-dot, .timeline-dot-outline {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+  .timeline-dot { background: #00d2ff; color: #1a2c4d; }
+  .timeline-dot-outline { border: 2px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.5); }
+
+  /* Floating Label Polish */
+  .border-bottom-only {
+    border: none !important;
+    border-bottom: 2px solid #eee !important;
+    border-radius: 0 !important;
+    padding-left: 0 !important;
+    background: transparent !important;
+  }
+  .border-bottom-only:focus {
+    border-bottom-color: #1a2c4d !important;
+    box-shadow: none !important;
+  }
+  .form-floating > label { padding-left: 0 !important; }
+
+  /* Custom Sidebar Background */
+  .appointment {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+  }
+</style>
+
+  </main>
+
+
+
+  <!-- Scroll Top -->
+  <a href="#!" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
+      class="bi bi-arrow-up-short"></i></a>
+
+
+
+  <!-- Vendor JS Files -->
+  <script src="{% static 'Patienthome/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+
+  <script src="{% static 'Patienthome/vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'Patienthome/vendor/glightbox/js/glightbox.min.js' %}"></script>
+  <script src="{% static 'Patienthome/vendor/purecounter/purecounter_vanilla.js' %}"></script>
+  <script src="{% static 'Patienthome/vendor/swiper/swiper-bundle.min.js' %}"></script>
+
+  <!-- Main JS File -->
+  <script src="{% static 'Patienthome/js/main.js' %}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const dateInput = document.getElementById('date');
+        const today = new Date();
+
+        // Format date to YYYY-MM-DD
+        const yyyy = today.getFullYear();
+        let mm = today.getMonth() + 1; // Months start at 0
+        let dd = today.getDate();
+
+        if (dd < 10) dd = '0' + dd;
+        if (mm < 10) mm = '0' + mm;
+
+        const formattedToday = yyyy + '-' + mm + '-' + dd;
+
+        // Set the default value to today
+        dateInput.value = formattedToday;
+
+        // Optional: Prevent selecting past dates
+        dateInput.setAttribute('min', formattedToday);
+    });
+</script>
+
+</body>
+
+</html>

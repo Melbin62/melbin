@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>MediHome - Medicine Status</title>
+  {% load static %}
+
+  <link href="{% static 'Patienthome/img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Montserrat:wght@300;400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <link href="{% static 'Patienthome/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'Patienthome/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'Patienthome/vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'Patienthome/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+  <link href="{% static 'Patienthome/vendor/fontawesome-free/css/all.min.css' %}" rel="stylesheet">
+  <link href="{% static 'Patienthome/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+
+  <link href="{% static 'Patienthome/css/main.css' %}" rel="stylesheet">
+
+  <style>
+    /* Center Heading Style - Exactly as Booking Page */
+    .section-title-center {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .section-title-center h2 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #2c4964;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 10px;
+      margin-bottom: 5px;
+    }
+    .section-title-center h2::after {
+      content: "";
+      position: absolute;
+      display: block;
+      width: 100%;
+      height: 3px;
+      background: #3fbbc0;
+      bottom: 0;
+      left: 0;
+    }
+  </style>
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header fixed-top">
+    <div class="branding d-flex align-items-center">
+      <div class="container position-relative d-flex align-items-center justify-content-between">
+        <a href="/" class="logo d-flex align-items-center">
+          <h1 class="sitename">MediHome</h1>
+        </a>
+
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="patientdoct">Doctors</a></li>
+            <li><a href="patientbookingstatus">Booking Status</a></li>
+            <li><a href="patientmedicine">Pharmacy</a></li>
+            <li><a href="medicinestatus" class="active">Medicine Status</a></li>
+            <li class="dropdown"><a href="#">Feedback</a>
+              <ul>
+                <li><a href="feedback">Send</a></li>
+                <li><a href="viewfeedback">View</a></li>
+              </ul>
+            </li>
+            <li class="dropdown">
+              <a href="#" style="display:flex; align-items:center; gap:6px;">
+                <img src="{{ patient.photo.url }}" style="width:32px; height:32px; border-radius:50%; object-fit:cover;">
+              </a>
+              <ul>
+                <li><a href="patientprofile">View Profile</a></li>
+                <li><a href="logout">Logout</a></li>
+              </ul>
+            </li>
+          </ul>
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main pt-5">
+    <section id="appointments-table" class="section py-5">
+
+      <div class="container section-title mt-5" data-aos="fade-up">
+        <h2 style="font-weight: 700; letter-spacing: 0.5px;">Medicine Order Status</h2>
+      </div>
+
+      <div class="container">
+        <div class="table-responsive" style="border-radius: 10px; box-shadow: 0px 5px 25px rgba(0, 0, 0, 0.1);" data-aos="fade-up">
+          <table class="table table-hover align-middle" style="margin-bottom: 0; background-color: #fff;">
+            <thead style="background-color: #3fbbc0; color: white;">
+              <tr>
+                <th scope="col" style="padding: 15px; border: none;">Order Date</th>
+                <th scope="col" style="padding: 15px; border: none;">Prescription</th>
+                <th scope="col" style="padding: 15px; border: none;">Note</th>
+                <th scope="col" style="padding: 15px; border: none;">Status</th>
+                <th scope="col" style="padding: 15px; border: none;">Payment</th>
+              </tr>
+            </thead>
+            <tbody>
+
+              {% for i in data %}
+              <tr style="transition: all 0.3s ease;">
+                <td style="padding: 15px;">
+                  <div class="d-flex align-items-center">
+                    <i class="bi bi-calendar-check me-2" style="color: #3fbbc0;"></i>
+                    <strong>{{i.date}}</strong>
+                  </div>
+                </td>
+                <td style="padding: 15px;">
+                  {% if i.prescriptionphoto %}
+                  <a href="{{ i.prescriptionphoto.url }}" target="_blank" class="btn btn-sm btn-outline-info" style="border-radius: 4px; padding: 5px 10px; font-size: 12px; font-weight: 600;">
+                    <i class="bi bi-eye"></i> View
+                  </a>
+                  {% else %}
+                  <span class="text-muted small italic" style="font-size: 11px;">No Photo</span>
+                  {% endif %}
+                </td>
+                <td style="padding: 15px;">
+                    <span class="text-truncate d-inline-block" style="max-width: 150px;">{{i.note|default:"-"}}</span>
+                </td>
+                <td style="padding: 15px;">
+                  <span class="badge" style="background-color: rgba(63, 187, 192, 0.1); color: #3fbbc0; border: 1px solid #3fbbc0; padding: 5px 12px;">{{i.status}}</span>
+                </td>
+                <td style="padding: 15px;">
+                  {% if i.bills.all.0.total > 0 %}
+                    {% if i.status == "billed" %}
+                    <a href="viewbill/{{ i.id }}" class="btn btn-sm" style="background-color: #2c4964; color: white; border-radius: 4px; padding: 5px 15px; font-size: 12px;">
+                      Pay Now
+                    </a>
+
+                    {% else %}
+                    <span class="text-success fw-bold"><i class="bi bi-check-circle"></i> Paid</span>
+                    {% endif %}
+                    {% elif i.status == "Reject" %}
+                    <span class="text-danger fw-bold">
+                     <i class="bi bi-x-circle"></i> Rejected
+                    </span>
+                  {% else %}
+                  <span class="text-muted small italic" style="font-size: 11px;">Awaiting Bill</span>
+                  {% endif %}
+                </td>
+              </tr>
+
+              {% empty %}
+              <tr>
+                <td colspan="5" class="text-center py-5">
+                  <div class="py-4">
+                    <i class="bi bi-clipboard-x text-muted" style="font-size: 3rem;"></i>
+                    <p class="mt-2 text-secondary">You haven't placed any medicine orders yet.</p>
+                    <a href="patientmedicine" class="btn btn-primary btn-sm rounded-pill px-4">Shop Medicines</a>
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a href="#!" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <script src="{% static 'Patienthome/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'Patienthome/vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'Patienthome/vendor/glightbox/js/glightbox.min.js' %}"></script>
+  <script src="{% static 'Patienthome/vendor/swiper/swiper-bundle.min.js' %}"></script>
+  <script src="{% static 'Patienthome/js/main.js' %}"></script>
+
+</body>
+</html>

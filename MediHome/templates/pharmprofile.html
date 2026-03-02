@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacy Profile | Clinic Connect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --primary: #3fbbc0;
+            --secondary: #2c4964;
+            --bg-light: #f8fbff;
+            --text-main: #444;
+            --border-color: #e1e8ef;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            background-image: radial-gradient(#3fbbc015 1px, transparent 1px);
+            background-size: 20px 20px;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        .profile-card {
+            max-width: 800px;
+            margin: auto;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(44, 73, 100, 0.08);
+            overflow: hidden;
+            border: 1px solid rgba(63, 187, 192, 0.1);
+        }
+
+        /* Matches the Dark Header from Registration */
+        .header-section {
+            background: var(--secondary);
+            padding: 40px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .header-section img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+            object-fit: cover;
+            background: white;
+            margin-bottom: 15px;
+        }
+
+        .header-section h2 {
+            margin: 0;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .header-section .status-badge {
+            background: var(--primary);
+            color: white;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .profile-body {
+            padding: 40px;
+        }
+
+        /* Matches the Teal Section Titles from Registration */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 30px 0 20px 0;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        .section-title:first-child { margin-top: 0; }
+
+        /* Matches the 2-Column Grid Layout */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+
+        .info-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--secondary);
+            opacity: 0.7;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .value {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--secondary);
+        }
+
+        /* Action Buttons */
+        .button-group {
+    display: grid;
+    /* This creates 3 columns, forcing them into one row */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn-profile {
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: 0.3s;
+    /* Keeps the text on a single line */
+    white-space: nowrap;
+}
+
+        .btn-edit {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #35a4a9;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-pass {
+            background: white;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+
+        .btn-pass:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .download-box {
+            background: #f1f8f8;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px dashed var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        @media (max-width: 600px) {
+            .info-grid, .button-group { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+        }
+    </style>
+</head>
+
+<body>
+
+{% for i in r %}
+<div class="profile-card">
+    <div class="header-section">
+        <img src="{{i.photo.url}}" alt="Pharmacy Logo">
+        <h2>{{i.pharmname}}</h2>
+        <div class="status-badge"><i class="bi bi-check-circle-fill"></i> Verified Pharmacy</div>
+    </div>
+
+    <div class="profile-body">
+        <div class="section-title">Store Information</div>
+        <div class="info-grid">
+            <div class="info-group">
+                <div class="label">Pharmacy Name</div>
+                <div class="value">{{i.pharmname}}</div>
+            </div>
+            <div class="info-group">
+                <div class="label">Owner Name</div>
+                <div class="value">{{i.ownername}}</div>
+            </div>
+            <div class="info-group">
+                <div class="label">Mobile Number</div>
+                <div class="value">{{i.phno}}</div>
+            </div>
+            <div class="info-group">
+                <div class="label">Email Address</div>
+                <div class="value">{{i.email}}</div>
+            </div>
+        </div>
+
+        <div class="section-title">Location & District</div>
+        <div class="info-grid">
+            <div class="info-group">
+                <div class="label">District</div>
+                <div class="value">{{i.district}}</div>
+            </div>
+            <div class="info-group full-width">
+                <div class="label">Complete Address</div>
+                <div class="value">{{i.address}}</div>
+            </div>
+        </div>
+
+        <div class="section-title">Documents</div>
+        <div class="download-box">
+            <div>
+                <div class="label" style="margin-bottom: 0;">Drug License Photo</div>
+                <div class="small text-muted">Official verified document</div>
+            </div>
+            <a href="{{ i.licensephoto.url }}" class="btn btn-sm btn-dark rounded-pill px-4" download>
+                <i class="bi bi-download me-1"></i> Download
+            </a>
+        </div>
+
+        <div class="button-group">
+            <a href="pharmeditprofile" class="btn-profile btn-edit">
+                <i class="bi bi-pencil-square"></i> Edit Profile
+            </a>
+
+            <a href="pharmchangepass" class="btn-profile btn-pass">
+                <i class="bi bi-shield-lock"></i> Change Password
+            </a>
+           <a href="/" class="btn-profile btn-edit">
+    <i class="bi bi-house-door"></i> Go to Dashboard
+</a>
+
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+</body>
+</html>

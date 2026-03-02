@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Booking Details - MediHome</title>
+    <meta content="width=device-width, initial-scale=1.0, shrink-to-fit=no" name="viewport" />
+    {% load static %}
+    <link rel="icon" href="{% static 'Admhome/img/kaiadmin/favicon.ico' %}" type="image/x-icon" />
+
+    <script src="{% static 'Admhome/js/plugin/webfont/webfont.min.js' %}"></script>
+    <script>
+      WebFont.load({
+        google: { families: ["Public Sans:300,400,500,600,700"] },
+        custom: {
+          families: ["Font Awesome 5 Solid", "Font Awesome 5 Regular", "Font Awesome 5 Brands", "simple-line-icons"],
+          urls: ["{% static 'Admhome/css/fonts.min.css' %}"],
+        },
+        active: function () { sessionStorage.fonts = true; },
+      });
+    </script>
+
+    <link rel="stylesheet" href="{% static 'Admhome/css/bootstrap.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'Admhome/css/plugins.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'Admhome/css/kaiadmin.min.css' %}" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+
+    <style>
+      /* Content at Top */
+      .main-panel .page-inner { padding-top: 45px !important; }
+
+      .navbar-brand-custom {
+        font-weight: bold; font-size: 24px;
+        background: linear-gradient(90deg, #48abf7, #00e5ff);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        display: inline-block;
+      }
+
+      /* Preserving Original Table & Component Styling */
+      .order-card-header {
+        background: linear-gradient(135deg, #2c4964 0%, #1a3044 100%);
+        padding: 25px;
+        border-radius: 15px 15px 0 0;
+      }
+
+      .stat-pill {
+        background: rgba(63, 187, 192, 0.15);
+        color: #3fbbc0;
+        border: 1px solid rgba(63, 187, 192, 0.3);
+        font-size: 0.75rem;
+        padding: 5px 15px;
+        border-radius: 50px;
+        font-weight: 600;
+      }
+
+      .med-thumb {
+        width: 50px; height: 50px;
+        object-fit: cover; border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      }
+
+      /* Search Styling */
+      .search-wrapper { position: relative; width: 300px; }
+      .search-wrapper i {
+        position: absolute; left: 15px; top: 50%;
+        transform: translateY(-50%); color: #3fbbc0;
+      }
+      .search-input {
+        border-radius: 20px;
+        padding-left: 40px;
+        border: 1.5px solid #e1e8ef;
+      }
+      .search-input:focus { border-color: #3fbbc0; box-shadow: none; }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="sidebar" data-background-color="dark">
+        <div class="sidebar-logo">
+          <div class="logo-header" data-background-color="dark">
+            <span class="navbar-brand-custom">MediHome</span>
+
+          </div>
+        </div>
+        <div class="sidebar-wrapper scrollbar scrollbar-inner">
+          <div class="sidebar-content">
+            <ul class="nav nav-secondary">
+              <li class="nav-item">
+                <a href="/"><i class="fas fa-chart-line"></i><p>Dashboard</p></a>
+              </li>
+              <li class="nav-item submenu">
+                <a data-bs-toggle="collapse" href="#base">
+                  <i class="fas fa-pills"></i><p>Medicine</p><span class="caret"></span>
+                </a>
+                <div class="collapse" id="base">
+                  <ul class="nav nav-collapse">
+                    <li><a href="addmedicine"><span class="sub-item">Add Medicine</span></a></li>
+                    <li><a href="viewmedicine"><span class="sub-item">View Medicine</span></a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item active submenu">
+                <a data-bs-toggle="collapse" href="#forms" aria-expanded="true">
+                  <i class="fas fa-truck"></i><p>Medicine Orders</p><span class="caret"></span>
+                </a>
+                <div class="collapse show" id="forms">
+                  <ul class="nav nav-collapse">
+                    <li class="active"><a href="pharmmedicinebooking"><span class="sub-item">Booking Requests</span></a></li>
+                    <li><a href="pharmconfirmbooking"><span class="sub-item">Confirmed Bookings</span></a></li>
+                    <li><a href="pharmorderassigning"><span class="sub-item">Order Assinging</span></a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item"><a href="pharmacyprofile"><i class="fas fa-user-circle"></i><p>Profile</p></a></li>
+              <li class="nav-item"><a href="logout"><i class="fas fa-sign-out-alt"></i><p>Logout</p></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="main-panel">
+        <div class="container-fluid">
+          <div class="page-inner">
+            <div class="page-header d-flex justify-content-between align-items-center mb-4">
+              <div>
+                <h3 class="fw-bold mb-1">Medicine Orders</h3>
+                <ul class="breadcrumbs p-0 m-0 d-flex list-unstyled small text-muted">
+                  <li>Medicine</li>
+                  <li class="mx-2"><i class="bi bi-chevron-right"></i></li>
+                  <li class="text-primary fw-bold">Booking Details</li>
+                </ul>
+              </div>
+              <div class="search-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" id="orderSearch" class="form-control search-input" placeholder="Search orders..." onkeyup="filterOrders()">
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-12">
+                <div class="card shadow-lg border-0" style="border-radius: 15px; overflow: hidden;">
+                  <div class="order-card-header d-flex justify-content-between align-items-center">
+                    <div class="text-white">
+                      <h5 class="mb-0 fw-bold"><i class="bi bi-clipboard2-check me-2" style="color: #3fbbc0;"></i> Booking Details</h5>
+                    </div>
+                    <div class="stat-pill text-white border-white bg-transparent">
+                        <i class="bi bi-clock-history me-1"></i> {{ count }} Active Orders
+                    </div>
+                  </div>
+
+                  <div class="table-responsive">
+                    <table class="table align-middle mb-0" id="orderTable" style="font-size: 14px;">
+                      <thead class="bg-light text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">
+                        <tr>
+                          <th class="ps-4 py-3">Patient</th>
+                          <th>Prescription</th>
+                          <th>Note</th>
+                          <th>Status</th>
+                          <th>Order Date</th>
+                          <th class="pe-4 text-center" style="width: 200px;">Management</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {% for i in data %}
+                        <tr>
+                          <td class="ps-4">
+                            <div class="fw-bold text-dark">{{ i.patient.name }}</div>
+                          </td>
+
+                          <td>
+                            {% if i.prescriptionphoto %}
+                              <a href="{{ i.prescriptionphoto.url }}" target="_blank" class="btn btn-sm btn-outline-info d-inline-flex align-items-center" style="border-radius: 20px; font-size: 11px; padding: 4px 10px;">
+                                <i class="bi bi-file-earmark-pdf me-1"></i> View File
+                              </a>
+                            {% else %}
+                              <span class="text-muted small">No File</span>
+                            {% endif %}
+                          </td>
+
+                          <td class="ps-4">
+                            {% if i.note %}
+                              <div class="text-dark small" style="max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="{{ i.note }}">
+                                {{ i.note }}
+                              </div>
+                            {% else %}
+                              <span class="text-muted smaller">None</span>
+                            {% endif %}
+                          </td>
+
+                          <td class="ps-4">
+                            <span class="badge rounded-pill {% if i.status == 'Paid' %}bg-success{% else %}bg-warning text-dark{% endif %}" style="font-weight: 500;">
+                              {{ i.status }}
+                            </span>
+                          </td>
+
+                          <td class="ps-4">
+                            <div class="text-muted small">{{ i.date }}</div>
+                          </td>
+
+                         <td class="pe-4">
+                          <div class="d-flex justify-content-center gap-2">
+                            <form method="POST" action="pharmconfirmbooking">
+                              {% csrf_token %}
+                              <input type="hidden" name="patientid" value="{{ i.patient.pk }}">
+                                <input type="hidden" name="pharmid" value="{{ i.pk }}">
+                              <button type="submit"
+                                 class="btn btn-sm d-flex align-items-center justify-content-center text-white px-3"
+                                 style="background-color: #3fbbc0; border-radius: 8px; font-weight: 600; min-width: 100px; height: 32px; border: none;">
+                                 <i class="bi bi-check2-circle me-2"></i> Confirm
+                              </button>
+                            </form>
+
+                            <form method="POST" action="pharmremovebooking" onsubmit="return confirm('Are you sure you want to remove this booking?')">
+                              {% csrf_token %}
+                              <input type="hidden" name="patientid" value="{{ i.patient.pk }}">
+                              <input type="hidden" name="pharmid" value="{{ i.pk }}">
+                              <button type="submit"
+                                 class="btn btn-sm d-flex align-items-center justify-content-center text-white px-3"
+                                 style="background-color: #e74c3c; border-radius: 8px; font-weight: 600; min-width: 100px; height: 32px; border: none;">
+                                 <i class="bi bi-trash me-2"></i> Remove
+                              </button>
+                            </form>
+                          </div>
+                        </td>
+
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="6" class="text-center py-5"><p class="text-muted">No active orders found.</p></td></tr>
+                        {% endfor %}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="{% static 'Admhome/js/core/jquery-3.7.1.min.js' %}"></script>
+    <script src="{% static 'Admhome/js/core/bootstrap.min.js' %}"></script>
+    <script src="{% static 'Admhome/js/kaiadmin.min.js' %}"></script>
+
+    <script>
+      function filterOrders() {
+        let input = document.getElementById("orderSearch");
+        let filter = input.value.toLowerCase();
+        let rows = document.querySelectorAll("#orderTable tbody tr");
+        rows.forEach(row => {
+          row.style.display = row.innerText.toLowerCase().includes(filter) ? "" : "none";
+        });
+      }
+    </script>
+  </body>
+</html>

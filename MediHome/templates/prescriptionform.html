@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Prescription Creator</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; line-height: 1.6; color: #333; margin: 0; padding: 20px; background-color: #f4f4f4; }
+        .prescription-box { max-width: 800px; margin: auto; background: #fff; padding: 40px; border: 1px solid #ddd; box-shadow: 0 0 10px rgba(0,0,0,0.1); position: relative; }
+
+        /* Header Section */
+        .header { display: flex; justify-content: space-between; border-bottom: 2px solid #151747; padding-bottom: 10px; margin-bottom: 20px; }
+        .doctor-info input { display: block; border: none; font-size: 14px; width: 300px; padding: 2px; }
+        .doctor-info .doc-name { font-size: 22px; font-weight: bold; color: #151747; text-transform: uppercase; }
+
+        /* Input Styling */
+        input, textarea, select { border: 1px solid #eee; padding: 5px; font-family: inherit; font-size: 14px; }
+        input:focus { background-color: #fff9e6; outline: none; border-color: #151747; }
+
+        /* Patient Section */
+        .patient-details { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 15px; margin-bottom: 30px; padding: 15px; background: #f9f9f9; border-radius: 5px; }
+        .field-group { display: flex; flex-direction: column; }
+        .label { font-weight: bold; color: #555; font-size: 12px; text-transform: uppercase; }
+
+        /* Rx Symbol */
+        .rx-symbol { font-size: 32px; font-weight: bold; color: #151747; margin-bottom: 10px; }
+
+        /* Medication Table */
+        table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+        table th { padding: 10px; color: #555; }
+        table td { padding: 10px; border-bottom: 1px solid #eee; vertical-align: middle; }
+
+        /* Footer / Action Section */
+        .footer { margin-top: 50px; display: flex; justify-content: space-between; align-items: flex-end; }
+
+        /* Buttons */
+        .no-print { text-align: center; margin-top: 20px; }
+        .btn { padding: 10px 20px; cursor: pointer; border-radius: 5px; border: none; font-weight: bold; margin: 0 5px; transition: opacity 0.2s; }
+        .btn:hover { opacity: 0.9; }
+
+        .btn-add { background: #151747; color: white; margin-bottom: 20px; }
+        .btn-submit { background: #151747; color: white; }
+        .btn-back { background: #6c757d; color: white; text-decoration: none; display: inline-block; font-size: 14px; }
+
+        @media print {
+            .no-print, .btn-add, .delete-row, .action-buttons { display: none !important; }
+            body { background: none; padding: 0; }
+            .prescription-box { box-shadow: none; border: none; width: 100%; padding: 20px; }
+            input { border: none !important; background: transparent !important; padding: 0 !important; }
+            .patient-details { background: #fff !important; border: 1px solid #eee; }
+        }
+    </style>
+</head>
+<body>
+
+<form action="/prescriptionadd" method="POST">
+    {% csrf_token %}
+    <div class="prescription-box">
+        <div class="header">
+            <div class="doctor-info">
+                <input type="text" class="doc-name" value="{{booking.doctor.name}}">
+                <input type="text" value="{{booking.doctor.department}} | Reg No: {{booking.doctor.medregno}}">
+                <input type="text" value="{{booking.doctor.address}}">
+                <input type="text" value="Mobile: {{booking.doctor.phno}}">
+            </div>
+            <div style="text-align: right;">
+                <div class="field-group">
+                    <span class="label">Date</span>
+                    <input type="date" id="currentDate" name="date">
+                </div>
+            </div>
+        </div>
+
+        <div class="patient-details">
+            <div class="field-group">
+                <span class="label">Patient Name</span>
+                <input type="text" name="patient_name" value="{{booking.patient.name}}"  placeholder="Full Name">
+                <input type="hidden" name="bookingid" value="{{booking.id}}"  placeholder="Full Name">
+
+            </div>
+            <div class="field-group">
+                <span class="label">Age / Gender</span>
+                <input type="text" name="patient_age_gender"  value="{{booking.patient.age}}" placeholder="e.g. 45 / Male">
+            </div>
+            <div class="field-group">
+                <span class="label">Weight</span>
+                <input type="number" name="weight" placeholder="kg/lbs" required>
+            </div>
+            <div class="field-group" style="grid-column: span 3;">
+                <span class="label">Address</span>
+                <input type="text" name="patient_address"  value="{{booking.patient.address}}" placeholder="Patient Address">
+            </div>
+        </div>
+
+
+        <table id="medTable">
+            <thead>
+                <tr style="border-bottom: 2px solid #151747; color: #555; font-size: 12px; text-transform: uppercase;">
+                    <th style="text-align: left;">Medicine Name</th>
+                    <th style="text-align: center; width: 120px;">Schedule (M-N-N)</th>
+                    <th style="text-align: center; width: 100px;">Days</th>
+                    <th class="no-print"></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <input type="text" name="medname" placeholder="Amoxicillin 500mg" style="width: 95%; border: none; border-bottom: 1px solid #eee; font-weight: bold;" required>
+                    </td>
+                    <td style="text-align: center;">
+                        <input type="text" name="medschedule" placeholder="1-0-1" style="width: 70px; text-align: center; border: 1px solid #eee; border-radius: 4px;" required>
+                    </td>
+                    <td style="text-align: center;">
+                        <input type="number" name="meddays" placeholder="5" style="width: 50px; text-align: center; border: 1px solid #eee; border-radius: 4px;" required>
+                    </td>
+                    <td class="no-print" style="text-align: center;">
+                        <button type="button" onclick="this.parentElement.parentElement.remove()" style="color:red; border:none; background:none; cursor:pointer; font-size: 18px;">&times;</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <button type="button" class="btn btn-add no-print" onclick="addRow()">+ Add Medication</button>
+
+        <div class="footer">
+            <div>
+                <div class="field-group">
+                    <span class="label">Refills</span>
+                    <input type="text" name="refills" value="0" style="width: 50px;" required>
+                </div>
+                <p><small>Valid for 6 months from date of issue.</small></p>
+            </div>
+
+            <div class="action-buttons no-print">
+                <a href="doctpaymentcompleted" class="btn btn-back">Back to Profile</a>
+                <button type="submit" class="btn btn-submit">Submit Prescription</button>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script>
+    // Set default date to today
+    document.getElementById('currentDate').valueAsDate = new Date();
+
+    // Add a new row matching the Schedule format
+    function addRow() {
+        const table = document.getElementById('medTable').getElementsByTagName('tbody')[0];
+        const newRow = table.insertRow();
+        newRow.innerHTML = `
+            <td>
+                <input type="text" name="med_name[]" placeholder="Medicine Name" style="width: 95%; border: none; border-bottom: 1px solid #eee; font-weight: bold;">
+            </td>
+            <td style="text-align: center;">
+                <input type="text" name="med_schedule[]" placeholder="1-0-1" style="width: 70px; text-align: center; border: 1px solid #eee; border-radius: 4px;">
+            </td>
+            <td style="text-align: center;">
+                <input type="number" name="med_days[]" placeholder="Days" style="width: 50px; text-align: center; border: 1px solid #eee; border-radius: 4px;">
+            </td>
+            <td class="no-print" style="text-align: center;">
+                <button type="button" onclick="this.parentElement.parentElement.remove()" style="color:red; border:none; background:none; cursor:pointer; font-size: 18px;">&times;</button>
+            </td>
+        `;
+    }
+</script>
+
+</body>
+</html>

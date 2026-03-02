@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Medical Prescription - {{patient.name}}</title>
+    <style>
+        /* PDF/Print Styling */
+        :root { --primary-blue: #151747; }
+        body { font-family: 'Times New Roman', Times, serif; background: #525659; margin: 0; padding: 40px 0; }
+
+        /* The A4 Paper Page */
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 20mm;
+            margin: auto;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            position: relative;
+            box-sizing: border-box;
+        }
+
+        /* Header */
+        .header { border-bottom: 2px solid var(--primary-blue); padding-bottom: 15px; margin-bottom: 30px; display: flex; justify-content: space-between; }
+        .doc-details h1 { margin: 0; color: var(--primary-blue); text-transform: uppercase; font-size: 26px; }
+        .doc-details p { margin: 2px 0; font-size: 14px; color: #444; }
+
+        /* Patient Info Bar */
+        .patient-bar {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 40px;
+            background-color: #fcfcfc;
+        }
+        .info-item { display: flex; flex-direction: column; }
+        .label { font-size: 10px; text-transform: uppercase; color: #777; font-weight: bold; }
+        .value { font-size: 15px; font-weight: bold; margin-top: 3px; }
+
+        /* Rx Body */
+        .rx-symbol { font-size: 45px; color: var(--primary-blue); margin-bottom: 10px; font-family: 'Georgia', serif; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th { text-align: left; border-bottom: 2px solid var(--primary-blue); padding: 10px; font-size: 14px; }
+        td { padding: 15px 10px; border-bottom: 1px solid #eee; font-size: 15px; }
+
+        /* Footer */
+        .signature-area {
+            position: absolute;
+            bottom: 40mm;
+            right: 20mm;
+            text-align: center;
+            border-top: 1px solid #000;
+            width: 200px;
+            padding-top: 10px;
+        }
+
+        /* Control Buttons (Hidden on Print) */
+        .controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+            text-align: center;
+        }
+        .btn-print { background: #28a745; }
+        .btn-back { background: #151747; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .page { box-shadow: none; margin: 0; width: 100%; height: auto; }
+            .controls { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="controls">
+        <button onclick="window.print()" class="btn btn-print">Download / Print PDF</button>
+        <a href="javascript:history.back()" class="btn btn-back">Go Back</a>
+    </div>
+
+    {# 1. Start with the Page container #}
+    <div class="page">
+
+        {# 2. Get the first item to show Doctor/Patient info ONCE #}
+        {% with first_item=presbooking.0 %}
+        <div class="header">
+            <div class="doc-details">
+                <h1>{{ first_item.booking.doctor.name }}</h1>
+                <p>{{ first_item.booking.doctor.department }}</p>
+                <p>Registration No: {{ first_item.booking.doctor.medregno }}</p>
+                <p>{{ first_item.booking.doctor.address }}</p>
+                <p>Contact: {{ first_item.booking.doctor.phno }}</p>
+            </div>
+            <div style="text-align: right;">
+                <div class="info-item">
+                    <span class="label">Date</span>
+                    <span class="value" id="date"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="patient-bar">
+            <div class="info-item">
+                <span class="label">Patient Name</span>
+                <span class="value">{{ first_item.booking.patient.name }}</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Age / Gender</span>
+                <span class="value">{{ first_item.booking.patient.age }} / {{ first_item.booking.patient.gender }}</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Weight</span>
+                <span class="value">{{ first_item.weight }} kg</span>
+            </div>
+        </div>
+        {% endwith %}
+
+        <div class="rx-symbol">℞</div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Medication & Strength</th>
+                    <th>Dosage / Schedule</th>
+                    <th>Duration</th>
+                </tr>
+            </thead>
+            <tbody>
+                {# 3. ONLY loop the rows for medicines #}
+                {% for item in presbooking %}
+                <tr>
+                    <td><strong>{{ item.medicinename }}</strong></td>
+                    <td>{{ item.schedule }}</td>
+                    <td>{{ item.days }} Days</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div style="margin-top: 50px;">
+            {# Use the first item again for the refills/footer #}
+            <p><strong>Refills:</strong> {{ presbooking.0.refills }}</p>
+            <p style="font-size: 12px; color: #666;">Note: Please consult the doctor immediately if symptoms persist or allergic reactions occur.</p>
+        </div>
+    </div>
+
+    <script>
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('date').innerText = new Date().toLocaleDateString(undefined, options);
+    </script>
+</body>
+</html>
